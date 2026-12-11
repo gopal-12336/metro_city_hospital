@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Metro City Hospital | Chhatarpur - Orthopaedics, Surgery & Oncology</title>
-  <meta name="description" content="Metro City Hospital Chhatarpur (Chandrapura & Panna-Khajuraho Road). Specialist care in Orthopaedics, Fracture Management, General Surgery & Oncology led by Dr. Ravi Kumar Soni. Call 097706 50080." />
-  
-  <!-- Premium Fonts for English & Hindi -->
+  <title>Metro City Hospital | Chhatarpur - Orthopaedics, Surgery, Oncology & General Care</title>
+  <meta name="description" content="Metro City Hospital Chhatarpur (Chandrapura & Panna-Khajuraho Road). Specialist care in Orthopaedics, Fracture Management, General Surgery, Oncology, BP, Sugar, Thyroid & Asthma led by Dr. Ravi Kumar Soni. Call 097706 50080." />
+
+  <!-- Premium Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --primary: #0a3d62;        /* Deep Clinical Navy */
-      --primary-light: #135482;
-      --secondary: #0e9f6e;      /* Medical Emerald Green */
+      --primary: #0a3d62;
+      --primary-dark: #062840;
+      --secondary: #0e9f6e;
       --secondary-dark: #057a55;
-      --accent: #f59e0b;         /* Warm Gold Highlight */
+      --accent: #f59e0b;
       --danger: #dc2626;
-      --bg-page: #f4f8fb;        /* Soft Hospital Tint */
+      --bg-page: #f4f8fb;
       --bg-mint: #ecfdf5;
       --surface: #ffffff;
       --text-main: #0f172a;
       --text-sub: #475569;
       --border: #dce6f0;
       --shadow-sm: 0 4px 14px rgba(10, 61, 98, 0.06);
-      --shadow-lg: 0 16px 36px rgba(10, 61, 98, 0.11);
+      --shadow-lg: 0 18px 40px rgba(10, 61, 98, 0.13);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,9 +46,9 @@
       letter-spacing: -0.015em;
     }
 
-    /* Top Emergency Bar */
+    /* Top Bar */
     .top-bar {
-      background: linear-gradient(90deg, #062840, #0a3d62);
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
       color: #f8fafc;
       font-size: 0.84rem;
       padding: 8px 5%;
@@ -57,420 +57,381 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
     }
-    .top-bar a {
-      color: #fde047;
-      text-decoration: none;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
+    .top-bar a { color: #fde047; text-decoration: none; font-weight: 700; }
 
-    /* Sticky Glass Header */
+    /* Sticky Navbar */
     header {
       position: sticky;
       top: 0;
-      z-index: 999;
-      background: rgba(255, 255, 255, 0.96);
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 10px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 12px rgba(10, 61, 98, 0.04);
+      box-shadow: 0 2px 14px rgba(10, 61, 98, 0.05);
     }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
     .brand img {
-      width: 56px;
-      height: 56px;
-      object-fit: contain;
-      border-radius: 50%;
-      border: 2px solid var(--secondary);
-      background: #fff;
-      padding: 2px;
-      box-shadow: 0 3px 10px rgba(14, 159, 110, 0.18);
+      width: 54px; height: 54px; object-fit: contain; border-radius: 50%;
+      border: 2px solid var(--secondary); background: #fff; padding: 2px;
     }
-    .brand-text .brand-title {
-      font-size: 1.2rem;
-      color: var(--primary);
-      font-weight: 800;
-      line-height: 1.15;
-    }
-    .brand-text span {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--secondary-dark);
-      font-weight: 600;
-      margin-top: 2px;
-    }
+    .brand-text .brand-title { font-size: 1.18rem; color: var(--primary); font-weight: 800; line-height: 1.15; }
+    .brand-text span { display: block; font-size: 0.78rem; color: var(--secondary-dark); font-weight: 600; margin-top: 2px; }
 
-    .nav-links {
-      display: flex;
-      gap: 22px;
-      align-items: center;
-    }
-    .nav-links a {
-      text-decoration: none;
+    /* Desktop Dropdown Navigation */
+    .nav-menu { display: flex; align-items: center; gap: 6px; list-style: none; }
+    .nav-item { position: relative; }
+    .nav-trigger {
+      background: transparent;
+      border: none;
       color: var(--text-main);
+      font-family: inherit;
       font-weight: 600;
       font-size: 0.92rem;
-      transition: color 0.2s;
+      padding: 10px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.2s;
     }
-    .nav-links a:hover { color: var(--secondary); }
+    .nav-trigger:hover, .nav-item.open .nav-trigger {
+      background: #f0f9ff;
+      color: var(--primary);
+    }
+    .nav-trigger .caret { font-size: 0.72rem; transition: transform 0.25s; }
+    .nav-item:hover .caret, .nav-item.open .caret { transform: rotate(180deg); }
 
+    /* Dropdown Panels */
+    .dropdown-panel {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 310px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: 14px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      z-index: 1100;
+    }
+    .nav-item:hover .dropdown-panel,
+    .nav-item.open .dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown-panel.wide-panel { min-width: 360px; }
+
+    .dd-header {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--secondary-dark);
+      padding: 4px 10px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .dd-link {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .dd-link:hover { background: #f0fdf9; }
+    .dd-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: var(--bg-mint); color: var(--secondary-dark);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; flex-shrink: 0;
+    }
+    .dd-link strong { display: block; font-size: 0.92rem; color: var(--primary); line-height: 1.25; }
+    .dd-link small { display: block; font-size: 0.79rem; color: var(--text-sub); margin-top: 2px; line-height: 1.35; }
+
+    /* Doctor Dropdown Card */
+    .doc-dd-card { padding: 8px; }
+    .doc-dd-top { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+    .doc-dd-top img {
+      width: 60px; height: 60px; border-radius: 12px; object-fit: cover; object-position: top;
+      border: 2px solid var(--secondary);
+    }
+    .doc-dd-list { list-style: none; font-size: 0.83rem; color: var(--text-sub); display: grid; gap: 6px; margin-bottom: 12px; }
+    .doc-dd-list li::before { content: "✔ "; color: var(--secondary); font-weight: 700; }
+
+    /* Nav Actions */
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .lang-btn {
-      background: #f1f5f9;
-      border: 1.5px solid var(--primary);
-      color: var(--primary);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.84rem;
-      transition: all 0.2s;
+      background: #f1f5f9; border: 1.5px solid var(--primary); color: var(--primary);
+      padding: 7px 13px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.84rem;
+      transition: 0.2s;
     }
     .lang-btn:hover { background: var(--primary); color: #fff; }
+    .mobile-menu-btn {
+      display: none; background: var(--primary); color: #fff; border: none;
+      padding: 8px 12px; border-radius: 8px; font-size: 1.1rem; cursor: pointer;
+    }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.92rem;
-      border: none;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+      color: #fff; padding: 10px 18px; border-radius: 10px;
+      text-decoration: none; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer;
+      transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 7px;
       box-shadow: 0 6px 16px rgba(14, 159, 110, 0.25);
     }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(14, 159, 110, 0.35);
-    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(14, 159, 110, 0.35); }
 
-    /* Hero Banner with Balanced Overlay so metro_banner.jpg looks crisp */
+    /* Hero Banner */
     .hero {
       position: relative;
-      background: linear-gradient(105deg, rgba(6, 40, 64, 0.86) 0%, rgba(10, 61, 98, 0.72) 55%, rgba(14, 159, 110, 0.45) 100%),
+      background: linear-gradient(105deg, rgba(6, 40, 64, 0.88) 0%, rgba(10, 61, 98, 0.78) 55%, rgba(14, 159, 110, 0.52) 100%),
                   url('./metro_banner.jpg') center center/cover no-repeat;
       color: #fff;
-      padding: 78px 5% 92px;
+      padding: 76px 5% 94px;
       text-align: center;
     }
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(253, 224, 71, 0.6);
-      color: #fef08a;
-      padding: 6px 16px;
-      border-radius: 50px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 18px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(6px);
+      border: 1px solid rgba(253, 224, 71, 0.65); color: #fef08a;
+      padding: 6px 16px; border-radius: 50px; font-size: 0.84rem; font-weight: 700; margin-bottom: 18px;
     }
     .hero h1 {
-      font-size: clamp(1.85rem, 4.2vw, 3rem);
-      font-weight: 800;
-      max-width: 860px;
-      margin: 0 auto 16px;
-      line-height: 1.24;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+      font-size: clamp(1.85rem, 4.2vw, 3rem); font-weight: 800; max-width: 880px;
+      margin: 0 auto 14px; line-height: 1.24; text-shadow: 0 2px 12px rgba(0,0,0,0.35);
     }
-    .hero p {
-      font-size: 1.08rem;
-      max-width: 700px;
-      margin: 0 auto 30px;
-      color: #f1f5f9;
-      font-weight: 400;
-    }
+    .hero p { font-size: 1.06rem; max-width: 720px; margin: 0 auto 28px; color: #f1f5f9; }
     .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
     .btn-emergency {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-      color: #fff;
-      padding: 13px 24px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.38);
-      transition: 0.25s;
+      background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff;
+      padding: 13px 24px; border-radius: 10px; text-decoration: none; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.38); transition: 0.25s;
     }
     .btn-emergency:hover { transform: translateY(-2px); filter: brightness(1.06); }
 
-    /* Key Highlights Floating Cards */
+    /* Highlights Strip */
     .highlights {
-      max-width: 1160px;
-      margin: -42px auto 30px;
-      padding: 0 5%;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 18px;
-      position: relative;
-      z-index: 10;
+      max-width: 1180px; margin: -42px auto 25px; padding: 0 5%;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;
+      position: relative; z-index: 10;
     }
     .h-card {
-      background: var(--surface);
-      padding: 22px;
-      border-radius: 14px;
-      box-shadow: var(--shadow-lg);
-      border-top: 4px solid var(--secondary);
-      transition: transform 0.25s;
+      background: var(--surface); padding: 22px; border-radius: 14px;
+      box-shadow: var(--shadow-lg); border-top: 4px solid var(--secondary); transition: 0.25s;
     }
     .h-card:hover { transform: translateY(-4px); }
-    .h-card h3 { font-size: 1rem; color: var(--primary); margin-bottom: 5px; font-weight: 700; }
+    .h-card h3 { font-size: 1.02rem; color: var(--primary); margin-bottom: 5px; font-weight: 700; }
     .h-card p { font-size: 0.9rem; color: var(--text-sub); font-weight: 500; }
 
     /* Sections */
-    section { padding: 60px 5%; max-width: 1180px; margin: 0 auto; }
-    .sec-title { text-align: center; margin-bottom: 38px; }
+    section { padding: 58px 5%; max-width: 1180px; margin: 0 auto; }
+    .sec-title { text-align: center; margin-bottom: 36px; }
     .sec-title span {
-      display: inline-block;
-      background: var(--bg-mint);
-      color: var(--secondary-dark);
-      padding: 4px 14px;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 8px;
+      display: inline-block; background: var(--bg-mint); color: var(--secondary-dark);
+      padding: 4px 14px; border-radius: 50px; font-weight: 700; font-size: 0.82rem;
+      text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px;
     }
     .sec-title h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); color: var(--primary); font-weight: 800; }
 
-    /* Filter Tabs */
-    .service-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
-    .tab-btn {
-      padding: 10px 20px;
-      border-radius: 50px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text-main);
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s;
-      font-size: 0.92rem;
-    }
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(10, 61, 98, 0.2);
-    }
-
     /* Services Cards */
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 22px; }
     .srv-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px; box-shadow: var(--shadow-sm); transition: all 0.3s ease;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .srv-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--secondary);
-    }
+    .srv-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--secondary); }
     .srv-icon {
-      width: 54px;
-      height: 54px;
-      background: var(--bg-mint);
-      color: var(--secondary);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.65rem;
-      margin-bottom: 16px;
+      width: 54px; height: 54px; background: var(--bg-mint); color: var(--secondary);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.65rem; margin-bottom: 16px;
     }
-    .srv-card h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 10px; font-weight: 700; }
-    .srv-card p { font-size: 0.94rem; color: var(--text-sub); margin-bottom: 18px; }
-    .srv-link {
-      color: var(--secondary-dark);
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-decoration: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+    .srv-card h3 { font-size: 1.18rem; color: var(--primary); margin-bottom: 10px; font-weight: 700; }
+    .srv-card p { font-size: 0.93rem; color: var(--text-sub); margin-bottom: 18px; }
+    .srv-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--border); padding-top: 14px; }
+    .read-more-btn {
+      background: #f0f9ff; color: var(--primary); border: 1px solid #bae6fd;
+      padding: 7px 12px; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: 0.2s;
     }
-    .srv-link:hover { color: var(--primary); }
+    .read-more-btn:hover { background: var(--primary); color: #fff; }
+    .book-mini-btn {
+      color: var(--secondary-dark); font-weight: 700; font-size: 0.86rem; cursor: pointer; text-decoration: none;
+    }
 
-    /* Lead Doctor Section */
+    /* Premium Facilities Grid */
+    .fac-showcase {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 20px;
+    }
+    .fac-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: var(--shadow-sm); border-bottom: 4px solid var(--primary);
+      transition: 0.25s;
+    }
+    .fac-box:hover { transform: translateY(-4px); border-bottom-color: var(--secondary); box-shadow: var(--shadow-lg); }
+    .fac-box .f-emoji { font-size: 2rem; margin-bottom: 12px; display: inline-block; }
+    .fac-box h3 { font-size: 1.12rem; color: var(--primary); margin-bottom: 8px; }
+    .fac-box p { font-size: 0.91rem; color: var(--text-sub); }
+    .fac-pill {
+      display: inline-block; margin-top: 12px; background: var(--bg-mint); color: var(--secondary-dark);
+      font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+    }
+
+    /* Doctor Profile Box */
     .doctor-box {
       background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
-      border-radius: 20px;
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 32px;
-      align-items: center;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-lg);
+      border-radius: 20px; padding: 36px;
+      display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: center;
+      border: 1px solid var(--border); box-shadow: var(--shadow-lg);
     }
     .doc-img-wrap {
-      text-align: center;
-      background: #fff;
-      padding: 14px;
-      border-radius: 18px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border);
+      text-align: center; background: #fff; padding: 14px; border-radius: 18px;
+      box-shadow: var(--shadow-sm); border: 1px solid var(--border);
     }
     .doc-img-wrap img {
-      width: 190px;
-      height: 210px;
-      border-radius: 14px;
-      object-fit: cover;
-      object-position: top center;
+      width: 195px; height: 220px; border-radius: 14px; object-fit: cover; object-position: top center;
       border: 3px solid var(--secondary);
-      background: #e0f2fe;
     }
     .doc-info h3 { font-size: 1.65rem; color: var(--primary); font-weight: 800; }
     .doc-badge {
-      display: inline-block;
-      background: var(--bg-mint);
-      color: var(--secondary-dark);
-      border: 1px solid #a7f3d0;
-      padding: 5px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      margin: 8px 0 14px;
+      display: inline-block; background: var(--bg-mint); color: var(--secondary-dark);
+      border: 1px solid #a7f3d0; padding: 5px 14px; border-radius: 8px;
+      font-weight: 700; font-size: 0.88rem; margin: 8px 0 14px;
     }
-    .doc-info p { color: var(--text-sub); margin-bottom: 20px; font-size: 0.98rem; }
+    .doc-qual-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 16px 0 22px;
+    }
+    .qual-chip {
+      background: #fff; border: 1px solid var(--border); padding: 12px 14px; border-radius: 10px;
+    }
+    .qual-chip strong { display: block; color: var(--primary); font-size: 0.92rem; }
+    .qual-chip span { font-size: 0.84rem; color: var(--text-sub); }
 
-    /* Appointment + Facilities */
-    .booking-wrapper {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 30px;
-      align-items: start;
-    }
+    /* Appointment + FAQ Wrapper */
+    .booking-wrapper { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: start; }
     .form-card {
-      background: var(--surface);
-      padding: 30px;
-      border-radius: 18px;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border);
+      background: var(--surface); padding: 30px; border-radius: 18px;
+      box-shadow: var(--shadow-lg); border: 1px solid var(--border);
     }
     .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; color: var(--text-main); }
+    .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
     .form-group input, .form-group select, .form-group textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #f8fafc;
-      transition: all 0.2s;
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-family: inherit; font-size: 0.95rem; background: #f8fafc;
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(10, 61, 98, 0.1);
+      outline: none; border-color: var(--primary); background: #fff;
     }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
-    .facility-list { display: grid; gap: 16px; }
-    .fac-item {
-      background: var(--surface);
-      padding: 18px;
-      border-radius: 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 15px;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      box-shadow: var(--shadow-sm);
+    /* FAQ Accordion */
+    .faq-box { display: grid; gap: 12px; }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
     }
-    .fac-item span { font-size: 1.6rem; }
-    .fac-item h4 { font-size: 1.04rem; color: var(--primary); margin-bottom: 3px; }
-    .fac-item p { font-size: 0.89rem; color: var(--text-sub); }
+    .faq-q {
+      width: 100%; text-align: left; background: none; border: none; padding: 16px 18px;
+      font-family: inherit; font-weight: 700; font-size: 0.96rem; color: var(--primary);
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq-a {
+      padding: 0 18px 16px; font-size: 0.9rem; color: var(--text-sub); display: none;
+    }
+    .faq-item.active .faq-a { display: block; }
 
-    /* Dual Locations */
+    /* Dual Locations with Interactive Map */
     .loc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
     .loc-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-      transition: 0.25s;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 26px; box-shadow: var(--shadow-sm);
     }
-    .loc-card:hover { box-shadow: var(--shadow-lg); }
     .loc-tag {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 12px;
+      display: inline-block; padding: 5px 12px; border-radius: 8px; font-size: 0.8rem;
+      font-weight: 700; margin-bottom: 12px;
     }
     .tag-opd { background: #e0f2fe; color: var(--primary); }
     .tag-emg { background: #fee2e2; color: var(--danger); }
-    .loc-card h3 { font-size: 1.25rem; color: var(--text-main); margin-bottom: 10px; }
-    .loc-card p { font-size: 0.95rem; color: var(--text-sub); margin-bottom: 14px; }
+    .loc-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .loc-card p { font-size: 0.94rem; color: var(--text-sub); margin-bottom: 14px; }
+    .map-frame {
+      width: 100%; height: 210px; border: 0; border-radius: 12px; margin-top: 14px;
+      border: 1px solid var(--border);
+    }
+
+    /* Long Description Modal Popup */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(6, 40, 64, 0.68); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; z-index: 2000; padding: 18px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      background: #fff; max-width: 600px; width: 100%; border-radius: 20px;
+      padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.3); position: relative;
+      animation: popIn 0.25s ease;
+    }
+    @keyframes popIn { from { transform: scale(0.93); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-close {
+      position: absolute; top: 18px; right: 18px; width: 34px; height: 34px;
+      border-radius: 50%; border: none; background: #f1f5f9; font-size: 1.2rem; cursor: pointer;
+    }
+    .modal-card h3 { font-size: 1.45rem; color: var(--primary); margin: 8px 0 12px; }
+    .modal-card p { color: var(--text-sub); font-size: 0.97rem; margin-bottom: 14px; }
+    .modal-highlights {
+      background: var(--bg-page); padding: 14px 18px; border-radius: 12px; margin-bottom: 20px;
+      list-style: none; display: grid; gap: 8px; font-size: 0.92rem;
+    }
+    .modal-highlights li::before { content: "✅ "; }
 
     /* Footer */
-    footer {
-      background: #062840;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 36px 5%;
-      font-size: 0.92rem;
-    }
+    footer { background: var(--primary-dark); color: #cbd5e1; text-align: center; padding: 36px 5%; font-size: 0.92rem; }
     footer strong { color: #fff; font-size: 1.05rem; }
 
-    /* Mobile Sticky Bottom Bar */
+    /* Mobile Sticky Bar */
     .mobile-bar {
-      display: none;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      background: #fff;
-      box-shadow: 0 -4px 18px rgba(0,0,0,0.14);
-      grid-template-columns: 1fr 1fr;
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
+      background: #fff; box-shadow: 0 -4px 18px rgba(0,0,0,0.14); grid-template-columns: 1fr 1fr;
     }
     .mobile-bar a {
-      padding: 15px;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.96rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
+      padding: 15px; text-align: center; text-decoration: none; font-weight: 700;
+      font-size: 0.96rem; display: flex; align-items: center; justify-content: center; gap: 7px;
     }
     .m-call { background: var(--primary); color: #fff; }
     .m-book { background: var(--secondary); color: #fff; }
 
-    @media (max-width: 850px) {
-      .nav-links { display: none; }
-      .doctor-box, .booking-wrapper, .form-row { grid-template-columns: 1fr; }
-      .doc-img-wrap img { width: 165px; height: 180px; }
-      .mobile-bar { display: grid; }
+    /* Responsive Mobile Dropdown Drawer */
+    @media (max-width: 960px) {
+      .mobile-menu-btn { display: inline-block; }
       .nav-actions .btn-primary { display: none; }
+      .nav-menu {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: #fff; flex-direction: column; align-items: stretch;
+        padding: 14px 5%; border-bottom: 2px solid var(--border); box-shadow: var(--shadow-lg);
+        max-height: 82vh; overflow-y: auto;
+      }
+      .nav-menu.mobile-open { display: flex; }
+      .nav-trigger { width: 100%; justify-content: space-between; padding: 12px; border-bottom: 1px solid #f1f5f9; }
+      .dropdown-panel {
+        position: static; box-shadow: none; border: 1px solid var(--border);
+        opacity: 1; visibility: visible; transform: none; display: none; margin: 6px 0 10px;
+        min-width: 100%;
+      }
+      .nav-item.open .dropdown-panel { display: block; }
+      .doctor-box, .booking-wrapper, .form-row { grid-template-columns: 1fr; }
+      .mobile-bar { display: grid; }
     }
   </style>
 </head>
@@ -478,14 +439,14 @@
 
   <!-- Top Emergency Bar -->
   <div class="top-bar">
-    <span data-hi="🕒 नियमित OPD: सुबह 8:00 – रात 8:00 बजे | पन्ना-खजुराहो रोड केंद्र पर आपातकालीन सेवा"
-          data-en="🕒 Regular OPD: 8:00 AM – 8:00 PM | Emergency Care at Panna-Khajuraho Rd">
-      🕒 नियमित OPD: सुबह 8:00 – रात 8:00 बजे | पन्ना-खजुराहो रोड केंद्र पर आपातकालीन सेवा
+    <span data-hi="🕒 नियमित OPD: सुबह 8:00 – रात 8:00 बजे | 24 घंटे आपातकालीन सेवा (पन्ना-खजुराहो रोड)"
+          data-en="🕒 Regular OPD: 8:00 AM – 8:00 PM | 24x7 Emergency Care (Panna-Khajuraho Rd)">
+      🕒 नियमित OPD: सुबह 8:00 – रात 8:00 बजे | 24 घंटे आपातकालीन सेवा (पन्ना-खजुराहो रोड)
     </span>
     <span>📞 Helpline: <a href="tel:09770650080">097706 50080</a></span>
   </div>
 
-  <!-- Header -->
+  <!-- Header with Interactive Dropdowns -->
   <header>
     <a href="#" class="brand">
       <img src="./metro_logo.png" alt="Metro City Hospital Logo">
@@ -495,16 +456,162 @@
       </div>
     </a>
 
-    <nav class="nav-links">
-      <a href="#services" data-hi="सेवाएं" data-en="Services">सेवाएं</a>
-      <a href="#doctor" data-hi="डॉ. रवि सोनी" data-en="Dr. Ravi Soni">डॉ. रवि सोनी</a>
-      <a href="#appointment" data-hi="सुविधाएं" data-en="Facilities">सुविधाएं</a>
-      <a href="#locations" data-hi="पता" data-en="Locations">पता</a>
-    </nav>
+    <ul class="nav-menu" id="mainNav">
+      <!-- 1. Services Dropdown -->
+      <li class="nav-item">
+        <button class="nav-trigger" onclick="toggleMobileDropdown(this)">
+          <span data-hi="Services (सेवाएं)" data-en="Services">Services (सेवाएं)</span>
+          <span class="caret">▼</span>
+        </button>
+        <div class="dropdown-panel wide-panel">
+          <div class="dd-header" data-hi="विस्तृत जानकारी के लिए सेवा पर क्लिक करें" data-en="Click any service for full details">विस्तृत जानकारी के लिए सेवा पर क्लिक करें</div>
+          <div class="dd-link" onclick="openServiceModal('ortho')">
+            <div class="dd-icon">🦴</div>
+            <div>
+              <strong data-hi="हड्डी रोग (Orthopaedics)" data-en="Orthopaedics">हड्डी रोग (Orthopaedics)</strong>
+              <small data-hi="जोड़ों का दर्द, गठिया, कमर व रीढ़ की समस्या" data-en="Joint pain, arthritis & spine care">जोड़ों का दर्द, गठिया, कमर व रीढ़ की समस्या</small>
+            </div>
+          </div>
+          <div class="dd-link" onclick="openServiceModal('fracture')">
+            <div class="dd-icon">🩹</div>
+            <div>
+              <strong data-hi="फ्रैक्चर प्रबंधन (Fracture Care)" data-en="Fracture Management">फ्रैक्चर प्रबंधन (Fracture Care)</strong>
+              <small data-hi="दुर्घटना ट्रॉमा, प्लास्टर एवं आधुनिक सर्जरी" data-en="Trauma care, plaster & surgical fixation">दुर्घटना ट्रॉमा, प्लास्टर एवं आधुनिक सर्जरी</small>
+            </div>
+          </div>
+          <div class="dd-link" onclick="openServiceModal('surgery')">
+            <div class="dd-icon">🩺</div>
+            <div>
+              <strong data-hi="सामान्य सर्जरी (General Surgery)" data-en="General Surgery">सामान्य सर्जरी (General Surgery)</strong>
+              <small data-hi="सुरक्षित आधुनिक ऑपरेशन एवं पोस्ट-ऑपरेटिव केयर" data-en="Modern surgical procedures & recovery">सुरक्षित आधुनिक ऑपरेशन एवं पोस्ट-ऑपरेटिव केयर</small>
+            </div>
+          </div>
+          <div class="dd-link" onclick="openServiceModal('oncology')">
+            <div class="dd-icon">🎗️</div>
+            <div>
+              <strong data-hi="ऑन्कोलॉजी (कैंसर उपचार)" data-en="Oncology (Cancer Care)">ऑन्कोलॉजी (कैंसर उपचार)</strong>
+              <small data-hi="कैंसर जांच, विशेषज्ञ परामर्श एवं उपचार" data-en="Cancer screening & expert oncology care">कैंसर जांच, विशेषज्ञ परामर्श एवं उपचार</small>
+            </div>
+          </div>
+          <div class="dd-link" onclick="openServiceModal('chronic')">
+            <div class="dd-icon">❤️</div>
+            <div>
+              <strong data-hi="बीपी, शुगर, थाइराइड एवं दमा उपचार" data-en="BP, Sugar, Thyroid & Asthma Care">बीपी, शुगर, थाइराइड एवं दमा उपचार</strong>
+              <small data-hi="नियमित जांच, नियंत्रण और संपूर्ण परामर्श" data-en="Complete chronic disease management">नियमित जांच, नियंत्रण और संपूर्ण परामर्श</small>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- 2. Dr. Ravi Soni Study & Speciality Dropdown -->
+      <li class="nav-item">
+        <button class="nav-trigger" onclick="toggleMobileDropdown(this)">
+          <span data-hi="Dr. Ravi Soni" data-en="Dr. Ravi Soni">Dr. Ravi Soni</span>
+          <span class="caret">▼</span>
+        </button>
+        <div class="dropdown-panel wide-panel">
+          <div class="dd-header" data-hi="डॉक्टर की शैक्षणिक योग्यता एवं विशेषज्ञता" data-en="Doctor Study & Speciality">डॉक्टर की शैक्षणिक योग्यता एवं विशेषज्ञता</div>
+          <div class="doc-dd-card">
+            <div class="doc-dd-top">
+              <img src="./dr_metro.jpg" alt="Dr. Ravi Kumar Soni">
+              <div>
+                <strong style="color: var(--primary); font-size: 1rem;">डॉ. रवि कुमार सोनी</strong>
+                <div style="font-size: 0.82rem; color: var(--secondary-dark); font-weight: 700;">Senior Orthopaedic Surgeon</div>
+                <div style="font-size: 0.78rem; color: var(--text-sub);">Metro City Hospital, Chhatarpur</div>
+              </div>
+            </div>
+            <ul class="doc-dd-list">
+              <li data-hi="अध्ययन (Qualification): आधुनिक चिकित्सा एवं हड्डी रोग शल्य चिकित्सा (Orthopaedics & Trauma Surgery) में उच्च विशेषज्ञता"
+                  data-en="Study & Qualification: Specialized medical degree & advanced training in Orthopaedics & Trauma Surgery">
+                अध्ययन (Qualification): आधुनिक चिकित्सा एवं हड्डी रोग शल्य चिकित्सा (Orthopaedics & Trauma Surgery) में उच्च विशेषज्ञता
+              </li>
+              <li data-hi="विशेषज्ञता: जटिल फ्रैक्चर सर्जरी, घुटना व कमर दर्द, गठिया और रीढ़ रोग"
+                  data-en="Speciality: Complex Fracture Fixation, Knee & Spine Care, Arthritis">
+                विशेषज्ञता: जटिल फ्रैक्चर सर्जरी, घुटना व कमर दर्द, गठिया और रीढ़ रोग
+              </li>
+              <li data-hi="परामर्श समय: सुबह 8:00 – रात 8:00 बजे (OPD)"
+                  data-en="Consultation Hours: 8:00 AM – 8:00 PM (OPD)">
+                परामर्श समय: सुबह 8:00 – रात 8:00 बजे (OPD)
+              </li>
+            </ul>
+            <a href="#doctor" onclick="closeAllMenus()" class="btn-primary" style="width: 100%; justify-content: center; padding: 8px 14px; font-size: 0.85rem;"
+               data-hi="पूरा प्रोफाइल एवं अपॉइंटमेंट →" data-en="Full Profile & Appointment →">पूरा प्रोफाइल एवं अपॉइंटमेंट →</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- 3. Facilities Dropdown -->
+      <li class="nav-item">
+        <button class="nav-trigger" onclick="toggleMobileDropdown(this)">
+          <span data-hi="Facilities (सुविधाएं)" data-en="Facilities">Facilities (सुविधाएं)</span>
+          <span class="caret">▼</span>
+        </button>
+        <div class="dropdown-panel wide-panel">
+          <div class="dd-header" data-hi="अस्पताल की प्रमुख आधुनिक सुविधाएं" data-en="Modern Hospital Facilities">अस्पताल की प्रमुख आधुनिक सुविधाएं</div>
+          <a href="#facilities" onclick="closeAllMenus()" class="dd-link">
+            <div class="dd-icon">🛏️</div>
+            <div>
+              <strong data-hi="किफायती दरों पर बेड उपलब्ध (Low-Cost Beds)" data-en="Beds Always Available at Low Cost">किफायती दरों पर बेड उपलब्ध (Low-Cost Beds)</strong>
+              <small data-hi="सामान्य एवं प्राइवेट वार्ड में स्वच्छ और आरामदायक बेड व्यवस्था" data-en="Clean general & private ward beds at affordable rates">सामान्य एवं प्राइवेट वार्ड में स्वच्छ और आरामदायक बेड व्यवस्था</small>
+            </div>
+          </a>
+          <a href="#facilities" onclick="closeAllMenus()" class="dd-link">
+            <div class="dd-icon">🔬</div>
+            <div>
+              <strong data-hi="आधुनिक मेडिकल मशीनरी सिस्टम" data-en="Advanced Medical Machinery">आधुनिक मेडिकल मशीनरी सिस्टम</strong>
+              <small data-hi="उन्नत सर्जिकल उपकरण, डिजिटल जांच एवं मॉनिटरिंग सिस्टम" data-en="Modern surgical equipment & diagnostic systems">उन्नत सर्जिकल उपकरण, डिजिटल जांच एवं मॉनिटरिंग सिस्टम</small>
+            </div>
+          </a>
+          <a href="#facilities" onclick="closeAllMenus()" class="dd-link">
+            <div class="dd-icon">🚑</div>
+            <div>
+              <strong data-hi="24 घंटे इमरजेंसी एवं ट्रॉमा केयर" data-en="24x7 Emergency & Trauma Care">24 घंटे इमरजेंसी एवं ट्रॉमा केयर</strong>
+              <small data-hi="पन्ना-खजुराहो रोड शाखा पर त्वरित आपातकालीन उपचार" data-en="Immediate emergency response at Panna-Khajuraho Rd">पन्ना-खजुराहो रोड शाखा पर त्वरित आपातकालीन उपचार</small>
+            </div>
+          </a>
+          <a href="#facilities" onclick="closeAllMenus()" class="dd-link">
+            <div class="dd-icon">♿</div>
+            <div>
+              <strong data-hi="व्हीलचेयर एक्सेस, पार्किंग एवं रेस्टरूम" data-en="Wheelchair Access, Parking & Restroom">व्हीलचेयर एक्सेस, पार्किंग एवं रेस्टरूम</strong>
+              <small data-hi="मरीज़ों और परिजनों के लिए सुगम परिसर" data-en="Patient-friendly accessible entrance & parking">मरीज़ों और परिजनों के लिए सुगम परिसर</small>
+            </div>
+          </a>
+        </div>
+      </li>
+
+      <!-- 4. Locations Dropdown with Google Map Links -->
+      <li class="nav-item">
+        <button class="nav-trigger" onclick="toggleMobileDropdown(this)">
+          <span data-hi="Locations (लोकेशन)" data-en="Locations">Locations (लोकेशन)</span>
+          <span class="caret">▼</span>
+        </button>
+        <div class="dropdown-panel wide-panel">
+          <div class="dd-header" data-hi="Google Map पर लोकेशन खोलें" data-en="Open Branch in Google Maps">Google Map पर लोकेशन खोलें</div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Metro+City+Hospital+Chandrapura+Ambedkar+Nagar+Raghuvansh+Bhawan+Road+Chhatarpur+471001" target="_blank" class="dd-link">
+            <div class="dd-icon">📍</div>
+            <div>
+              <strong data-hi="1. चंद्रपुरा शाखा (Google Map ↗)" data-en="1. Chandrapura Branch (Google Map ↗)">1. चंद्रपुरा शाखा (Google Map ↗)</strong>
+              <small data-hi="अंबेडकर नगर / रघुवंश भवन रोड, छतरपुर (471001)" data-en="Ambedkar Nagar / Raghuvansh Bhawan Rd, Chhatarpur">अंबेडकर नगर / रघुवंश भवन रोड, छतरपुर (471001)</small>
+            </div>
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Metro+City+Hospital+Panna+Khajuraho+Road+Azad+Chowk+Chhatarpur" target="_blank" class="dd-link">
+            <div class="dd-icon">🚨</div>
+            <div>
+              <strong data-hi="2. पन्ना-खजुराहो रोड शाखा (Google Map ↗)" data-en="2. Panna-Khajuraho Road (Google Map ↗)">2. पन्ना-खजुराहो रोड शाखा (Google Map ↗)</strong>
+              <small data-hi="आज़ाद चौक के आगे, छतरपुर (24x7 इमरजेंसी केंद्र)" data-en="Ahead of Azad Chowk, Chhatarpur (Emergency Centre)">आज़ाद चौक के आगे, छतरपुर (24x7 इमरजेंसी केंद्र)</small>
+            </div>
+          </a>
+          <a href="#locations" onclick="closeAllMenus()" class="dd-link" style="background: #f8fafc; justify-content: center;">
+            <strong style="font-size: 0.85rem;" data-hi="नीचे लाइव मैप देखें ↓" data-en="View Embedded Maps Below ↓">नीचे लाइव मैप देखें ↓</strong>
+          </a>
+        </div>
+      </li>
+    </ul>
 
     <div class="nav-actions">
       <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">English</button>
       <a href="#appointment" class="btn-primary" data-hi="अपॉइंटमेंट बुक करें" data-en="Book Appointment">अपॉइंटमेंट बुक करें</a>
+      <button class="mobile-menu-btn" onclick="toggleMobileNav()">☰</button>
     </div>
   </header>
 
@@ -517,9 +624,9 @@
         data-en="Advanced Orthopaedics, Fracture Care, Surgery & Oncology">
       उन्नत हड्डी रोग, फ्रैक्चर प्रबंधन, सर्जरी और कैंसर उपचार
     </h1>
-    <p data-hi="प्रमुख हड्डी रोग विशेषज्ञ डॉ. रवि कुमार सोनी एवं प्रशिक्षित मेडिकल टीम के मार्गदर्शन में आधुनिक परामर्श और सुरक्षित उपचार।"
-       data-en="Modern consultation and trusted surgical care led by Orthopaedic Surgeon Dr. Ravi Kumar Soni and trained medical staff.">
-      प्रमुख हड्डी रोग विशेषज्ञ डॉ. रवि कुमार सोनी एवं प्रशिक्षित मेडिकल टीम के मार्गदर्शन में आधुनिक परामर्श और सुरक्षित उपचार।
+    <p data-hi="प्रमुख हड्डी रोग विशेषज्ञ डॉ. रवि कुमार सोनी के नेतृत्व में आधुनिक मशीनरी, किफायती बेड सुविधा, तथा बीपी, शुगर, थाइराइड और दमा का संपूर्ण उपचार।"
+       data-en="Led by Orthopaedic Surgeon Dr. Ravi Kumar Soni with modern machinery, affordable bed availability, and complete care for BP, Sugar, Thyroid & Asthma.">
+      प्रमुख हड्डी रोग विशेषज्ञ डॉ. रवि कुमार सोनी के नेतृत्व में आधुनिक मशीनरी, किफायती बेड सुविधा, तथा बीपी, शुगर, थाइराइड और दमा का संपूर्ण उपचार।
     </p>
     <div class="hero-btns">
       <a href="#appointment" class="btn-primary" style="padding: 13px 26px; font-size: 1rem;"
@@ -532,75 +639,77 @@
   <!-- Highlights Strip -->
   <div class="highlights">
     <div class="h-card">
+      <h3 data-hi="🛏️ किफायती बेड सुविधा" data-en="🛏️ Affordable Beds Available">🛏️ किफायती बेड सुविधा</h3>
+      <p data-hi="कम खर्च में स्वच्छ जनरल एवं प्राइवेट बेड हर समय उपलब्ध" data-en="Clean general & private beds always available at low cost">कम खर्च में स्वच्छ जनरल एवं प्राइवेट बेड हर समय उपलब्ध</p>
+    </div>
+    <div class="h-card">
+      <h3 data-hi="🔬 आधुनिक मशीनरी सिस्टम" data-en="🔬 Advanced Machinery">🔬 आधुनिक मशीनरी सिस्टम</h3>
+      <p data-hi="उन्नत सर्जिकल उपकरण एवं सटीक डायग्नोस्टिक सिस्टम" data-en="Modern surgical instruments & accurate diagnostics">उन्नत सर्जिकल उपकरण एवं सटीक डायग्नोस्टिक सिस्टम</p>
+    </div>
+    <div class="h-card">
+      <h3 data-hi="🚨 24 घंटे इमरजेंसी सेवा" data-en="🚨 24x7 Emergency Care">🚨 24 घंटे इमरजेंसी सेवा</h3>
+      <p data-hi="पन्ना-खजुराहो रोड केंद्र पर त्वरित आपातकालीन इलाज" data-en="Rapid emergency treatment at Panna-Khajuraho Rd">पन्ना-खजुराहो रोड केंद्र पर त्वरित आपातकालीन इलाज</p>
+    </div>
+    <div class="h-card">
       <h3 data-hi="⏰ नियमित OPD समय" data-en="⏰ Regular OPD Hours">⏰ नियमित OPD समय</h3>
-      <p data-hi="सुबह 8:00 बजे से रात 8:00 बजे तक" data-en="8:00 AM to 8:00 PM Daily">सुबह 8:00 बजे से रात 8:00 बजे तक</p>
-    </div>
-    <div class="h-card">
-      <h3 data-hi="🚨 आपातकालीन सेवा" data-en="🚨 Emergency Services">🚨 आपातकालीन सेवा</h3>
-      <p data-hi="पन्ना-खजुराहो रोड केंद्र पर उपलब्ध" data-en="Available at Panna-Khajuraho Rd Centre">पन्ना-खजुराहो रोड केंद्र पर उपलब्ध</p>
-    </div>
-    <div class="h-card">
-      <h3 data-hi="📍 2 प्रमुख केंद्र" data-en="📍 2 Centres in Chhatarpur">📍 2 प्रमुख केंद्र</h3>
-      <p data-hi="चंद्रपुरा एवं पन्ना-खजुराहो रोड, छतरपुर" data-en="Chandrapura & Panna-Khajuraho Road">चंद्रपुरा एवं पन्ना-खजुराहो रोड, छतरपुर</p>
-    </div>
-    <div class="h-card">
-      <h3 data-hi="♿ मरीज़ सुविधाएं" data-en="♿ Patient Amenities">♿ मरीज़ सुविधाएं</h3>
-      <p data-hi="व्हीलचेयर एक्सेस, पार्किंग और रेस्टरूम" data-en="Wheelchair Access, Parking & Restroom">व्हीलचेयर एक्सेस, पार्किंग और रेस्टरूम</p>
+      <p data-hi="सुबह 8:00 बजे से रात 8:00 बजे तक प्रतिदिन" data-en="8:00 AM to 8:00 PM Daily">सुबह 8:00 बजे से रात 8:00 बजे तक प्रतिदिन</p>
     </div>
   </div>
 
-  <!-- Services Section -->
+  <!-- Services Section with Long Description Modal -->
   <section id="services">
     <div class="sec-title">
-      <span data-hi="हमारी चिकित्सा विशेषज्ञता" data-en="Our Medical Specialities">हमारी चिकित्सा विशेषज्ञता</span>
-      <h2 data-hi="प्रमुख विभाग एवं उपचार सेवाएं" data-en="Core Departments & Services">प्रमुख विभाग एवं उपचार सेवाएं</h2>
-    </div>
-
-    <div class="service-tabs">
-      <button class="tab-btn active" onclick="filterServices('all', this)" data-hi="सभी सेवाएं" data-en="All Services">सभी सेवाएं</button>
-      <button class="tab-btn" onclick="filterServices('ortho', this)" data-hi="हड्डी रोग एवं फ्रैक्चर" data-en="Orthopaedics & Fracture">हड्डी रोग एवं फ्रैक्चर</button>
-      <button class="tab-btn" onclick="filterServices('surgery', this)" data-hi="सामान्य सर्जरी" data-en="General Surgery">सामान्य सर्जरी</button>
-      <button class="tab-btn" onclick="filterServices('oncology', this)" data-hi="ऑन्कोलॉजी (कैंसर)" data-en="Oncology">ऑन्कोलॉजी (कैंसर)</button>
+      <span data-hi="हमारी चिकित्सा सेवाएं" data-en="Our Medical Services">हमारी चिकित्सा सेवाएं</span>
+      <h2 data-hi="विशेषज्ञ विभाग एवं संपूर्ण उपचार" data-en="Specialist Departments & Treatments">विशेषज्ञ विभाग एवं संपूर्ण उपचार</h2>
     </div>
 
     <div class="services-grid">
-      <div class="srv-card" data-cat="ortho">
+      <div class="srv-card">
         <div>
           <div class="srv-icon">🦴</div>
           <h3 data-hi="हड्डी रोग (Orthopaedics)" data-en="Orthopaedics">हड्डी रोग (Orthopaedics)</h3>
           <p data-hi="घुटने, कमर, जोड़ों के दर्द, गठिया और रीढ़ की हड्डी से जुड़ी समस्याओं का आधुनिक निदान एवं उपचार।"
-             data-en="Comprehensive diagnosis and treatment for joint pain, arthritis, spine issues, and bone disorders.">
+             data-en="Modern diagnosis and treatment for joint pain, arthritis, spine issues, and bone disorders.">
             घुटने, कमर, जोड़ों के दर्द, गठिया और रीढ़ की हड्डी से जुड़ी समस्याओं का आधुनिक निदान एवं उपचार।
           </p>
         </div>
-        <a class="srv-link" onclick="selectDeptAndScroll('Orthopaedics - Dr. Ravi Kumar Soni')" data-hi="परामर्श बुक करें →" data-en="Book Consultation →">परामर्श बुक करें →</a>
+        <div class="srv-actions">
+          <button class="read-more-btn" onclick="openServiceModal('ortho')" data-hi="विस्तार से पढ़ें ↗" data-en="Read Full Details ↗">विस्तार से पढ़ें ↗</button>
+          <a class="book-mini-btn" onclick="selectDeptAndScroll('Orthopaedics - Dr. Ravi Kumar Soni')" data-hi="बुक करें →" data-en="Book →">बुक करें →</a>
+        </div>
       </div>
 
-      <div class="srv-card" data-cat="ortho">
+      <div class="srv-card">
         <div>
           <div class="srv-icon">🩹</div>
-          <h3 data-hi="फ्रैक्चर प्रबंधन (Fracture Management)" data-en="Fracture Management">फ्रैक्चर प्रबंधन (Fracture Management)</h3>
+          <h3 data-hi="फ्रैक्चर प्रबंधन (Fracture Care)" data-en="Fracture Management">फ्रैक्चर प्रबंधन (Fracture Care)</h3>
           <p data-hi="दुर्घटना या चोट से हुए फ्रैक्चर का त्वरित उपचार, प्लास्टर, और आधुनिक सर्जिकल फिक्सेशन सुविधा।"
-             data-en="Rapid trauma care, plaster casting, and advanced surgical fixation for accidental bone fractures.">
+             data-en="Rapid trauma care, plaster casting, and advanced surgical fixation for accidental fractures.">
             दुर्घटना या चोट से हुए फ्रैक्चर का त्वरित उपचार, प्लास्टर, और आधुनिक सर्जिकल फिक्सेशन सुविधा।
           </p>
         </div>
-        <a class="srv-link" onclick="selectDeptAndScroll('Fracture Management (फ्रैक्चर प्रबंधन)')" data-hi="परामर्श बुक करें →" data-en="Book Consultation →">परामर्श बुक करें →</a>
+        <div class="srv-actions">
+          <button class="read-more-btn" onclick="openServiceModal('fracture')" data-hi="विस्तार से पढ़ें ↗" data-en="Read Full Details ↗">विस्तार से पढ़ें ↗</button>
+          <a class="book-mini-btn" onclick="selectDeptAndScroll('Fracture Management (फ्रैक्चर प्रबंधन)')" data-hi="बुक करें →" data-en="Book →">बुक करें →</a>
+        </div>
       </div>
 
-      <div class="srv-card" data-cat="surgery">
+      <div class="srv-card">
         <div>
           <div class="srv-icon">🩺</div>
           <h3 data-hi="सामान्य सर्जरी (General Surgery)" data-en="General Surgery">सामान्य सर्जरी (General Surgery)</h3>
-          <p data-hi="अनुभवी सर्जनों की देखरेख में सुरक्षित और आधुनिक सामान्य शल्य चिकित्सा (सर्जरी) एवं पोस्ट-ऑपरेटिव केयर।"
+          <p data-hi="अनुभवी सर्जनों की देखरेख में सुरक्षित और आधुनिक शल्य चिकित्सा (सर्जरी) एवं पोस्ट-ऑपरेटिव केयर।"
              data-en="Safe, modern general surgical procedures and attentive post-operative recovery care.">
-            अनुभवी सर्जनों की देखरेख में सुरक्षित और आधुनिक सामान्य शल्य चिकित्सा (सर्जरी) एवं पोस्ट-ऑपरेटिव केयर।
+            अनुभवी सर्जनों की देखरेख में सुरक्षित और आधुनिक शल्य चिकित्सा (सर्जरी) एवं पोस्ट-ऑपरेटिव केयर।
           </p>
         </div>
-        <a class="srv-link" onclick="selectDeptAndScroll('General Surgery (सामान्य सर्जरी)')" data-hi="परामर्श बुक करें →" data-en="Book Consultation →">परामर्श बुक करें →</a>
+        <div class="srv-actions">
+          <button class="read-more-btn" onclick="openServiceModal('surgery')" data-hi="विस्तार से पढ़ें ↗" data-en="Read Full Details ↗">विस्तार से पढ़ें ↗</button>
+          <a class="book-mini-btn" onclick="selectDeptAndScroll('General Surgery (सामान्य सर्जरी)')" data-hi="बुक करें →" data-en="Book →">बुक करें →</a>
+        </div>
       </div>
 
-      <div class="srv-card" data-cat="oncology">
+      <div class="srv-card">
         <div>
           <div class="srv-icon">🎗️</div>
           <h3 data-hi="ऑन्कोलॉजी (कैंसर उपचार)" data-en="Oncology (Cancer Care)">ऑन्कोलॉजी (कैंसर उपचार)</h3>
@@ -609,49 +718,137 @@
             कैंसर की प्रारंभिक जांच, विशेषज्ञ परामर्श और उन्नत ऑन्कोलॉजी उपचार सेवाएं।
           </p>
         </div>
-        <a class="srv-link" onclick="selectDeptAndScroll('Oncology (कैंसर उपचार)')" data-hi="परामर्श बुक करें →" data-en="Book Consultation →">परामर्श बुक करें →</a>
+        <div class="srv-actions">
+          <button class="read-more-btn" onclick="openServiceModal('oncology')" data-hi="विस्तार से पढ़ें ↗" data-en="Read Full Details ↗">विस्तार से पढ़ें ↗</button>
+          <a class="book-mini-btn" onclick="selectDeptAndScroll('Oncology (कैंसर उपचार)')" data-hi="बुक करें →" data-en="Book →">बुक करें →</a>
+        </div>
+      </div>
+
+      <div class="srv-card">
+        <div>
+          <div class="srv-icon">❤️</div>
+          <h3 data-hi="बीपी, शुगर, थाइराइड एवं दमा उपचार" data-en="BP, Sugar, Thyroid & Asthma Care">बीपी, शुगर, थाइराइड एवं दमा उपचार</h3>
+          <p data-hi="उच्च रक्तचाप (BP), मधुमेह (Diabetes), थाइराइड और सांस/दमा रोगों का सटीक परीक्षण और दीर्घकालिक नियंत्रण।"
+             data-en="Accurate monitoring and long-term clinical management for Blood Pressure, Diabetes, Thyroid & Asthma.">
+            उच्च रक्तचाप (BP), मधुमेह (Diabetes), थाइराइड और सांस/दमा रोगों का सटीक परीक्षण और दीर्घकालिक नियंत्रण।
+          </p>
+        </div>
+        <div class="srv-actions">
+          <button class="read-more-btn" onclick="openServiceModal('chronic')" data-hi="विस्तार से पढ़ें ↗" data-en="Read Full Details ↗">विस्तार से पढ़ें ↗</button>
+          <a class="book-mini-btn" onclick="selectDeptAndScroll('BP, Sugar, Thyroid & Asthma Care')" data-hi="बुक करें →" data-en="Book →">बुक करें →</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Doctor Section -->
+  <!-- World-Class Facilities Section -->
+  <section id="facilities" style="background: #eef6fb; max-width: 100%; padding-left: 5%; padding-right: 5%;">
+    <div style="max-width: 1180px; margin: 0 auto;">
+      <div class="sec-title">
+        <span data-hi="अस्पताल की विशेषताएं" data-en="Hospital Infrastructure">अस्पताल की विशेषताएं</span>
+        <h2 data-hi="किफायती इलाज एवं आधुनिक अस्पताल सुविधाएं" data-en="Affordable Care & Modern Hospital Facilities">किफायती इलाज एवं आधुनिक अस्पताल सुविधाएं</h2>
+      </div>
+
+      <div class="fac-showcase">
+        <div class="fac-box">
+          <span class="f-emoji">🛏️</span>
+          <h3 data-hi="हमेशा बेड उपलब्ध — बेहद कम खर्च में" data-en="Beds Always Available at Low Cost">हमेशा बेड उपलब्ध — बेहद कम खर्च में</h3>
+          <p data-hi="छतरपुर और आसपास के ग्रामीण व शहरी मरीज़ों के लिए किफायती शुल्क पर स्वच्छ जनरल वार्ड एवं प्राइवेट बेड हर समय उपलब्ध रहते हैं।"
+             data-en="Clean, sanitized general ward and private room beds always available at economical rates for local and rural families.">
+            छतरपुर और आसपास के ग्रामीण व शहरी मरीज़ों के लिए किफायती शुल्क पर स्वच्छ जनरल वार्ड एवं प्राइवेट बेड हर समय उपलब्ध रहते हैं।
+          </p>
+          <span class="fac-pill" data-hi="Budget-Friendly Inpatient Care" data-en="Budget-Friendly Inpatient Care">Budget-Friendly Inpatient Care</span>
+        </div>
+
+        <div class="fac-box">
+          <span class="f-emoji">🔬</span>
+          <h3 data-hi="उन्नत मेडिकल मशीनरी एवं ऑपरेशन थिएटर" data-en="Best Medical Machinery & OT System">उन्नत मेडिकल मशीनरी एवं ऑपरेशन थिएटर</h3>
+          <p data-hi="सटीक निदान और सुरक्षित सर्जरी के लिए आधुनिक ऑर्थोपेडिक उपकरण, पेशेंट मॉनिटरिंग सिस्टम और उच्च स्तरीय स्टरलाइजेशन व्यवस्था।"
+             data-en="Equipped with modern orthopaedic surgical instruments, patient vitals monitors, and strict sterilization protocols.">
+            सटीक निदान और सुरक्षित सर्जरी के लिए आधुनिक ऑर्थोपेडिक उपकरण, पेशेंट मॉनिटरिंग सिस्टम और उच्च स्तरीय स्टरलाइजेशन व्यवस्था।
+          </p>
+          <span class="fac-pill" data-hi="Modern Surgical Technology" data-en="Modern Surgical Technology">Modern Surgical Technology</span>
+        </div>
+
+        <div class="fac-box">
+          <span class="f-emoji">♿</span>
+          <h3 data-hi="व्हीलचेयर एक्सेसिबल प्रवेश एवं पार्किंग" data-en="Wheelchair Access, Parking & Restroom">व्हीलचेयर एक्सेसिबल प्रवेश एवं पार्किंग</h3>
+          <p data-hi="हड्डी रोग व बुजुर्ग मरीज़ों के लिए बिना सीढ़ी वाला व्हीलचेयर प्रवेश द्वार, सुरक्षित वाहन पार्किंग और स्वच्छ रेस्टरूम सुविधा।"
+             data-en="Step-free wheelchair accessible entrance for orthopaedic patients, dedicated parking space, and clean restrooms.">
+            हड्डी रोग व बुजुर्ग मरीज़ों के लिए बिना सीढ़ी वाला व्हीलचेयर प्रवेश द्वार, सुरक्षित वाहन पार्किंग और स्वच्छ रेस्टरूम सुविधा।
+          </p>
+          <span class="fac-pill" data-hi="100% Patient-Friendly Campus" data-en="100% Patient-Friendly Campus">100% Patient-Friendly Campus</span>
+        </div>
+
+        <div class="fac-box">
+          <span class="f-emoji">👩‍⚕️</span>
+          <h3 data-hi="24x7 प्रशिक्षित नर्सिंग एवं इमरजेंसी टीम" data-en="24x7 Trained Medical & Nursing Staff">24x7 प्रशिक्षित नर्सिंग एवं इमरजेंसी टीम</h3>
+          <p data-hi="पन्ना-खजुराहो रोड शाखा पर 24 घंटे आपातकालीन चिकित्सा सहायता और अनुभवी मेडिकल स्टाफ द्वारा निरंतर देखभाल।"
+             data-en="Round-the-clock emergency response at Panna-Khajuraho Road centre with attentive, trained nursing care.">
+            पन्ना-खजुराहो रोड शाखा पर 24 घंटे आपातकालीन चिकित्सा सहायता और अनुभवी मेडिकल स्टाफ द्वारा निरंतर देखभाल।
+          </p>
+          <span class="fac-pill" data-hi="24 Hours Emergency Support" data-en="24 Hours Emergency Support">24 Hours Emergency Support</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lead Doctor Section -->
   <section id="doctor">
     <div class="doctor-box">
       <div class="doc-img-wrap">
         <img src="./dr_metro.jpg" alt="Dr. Ravi Kumar Soni">
       </div>
       <div class="doc-info">
-        <span style="color: var(--secondary-dark); font-weight: 700; font-size: 0.88rem;" data-hi="प्रमुख विशेषज्ञ चिकित्सक" data-en="Lead Medical Specialist">प्रमुख विशेषज्ञ चिकित्सक</span>
+        <span style="color: var(--secondary-dark); font-weight: 700; font-size: 0.88rem;" data-hi="प्रमुख विशेषज्ञ चिकित्सक (Lead Doctor)" data-en="Lead Medical Specialist">प्रमुख विशेषज्ञ चिकित्सक (Lead Doctor)</span>
         <h3>डॉ. रवि कुमार सोनी (Dr. Ravi Kumar Soni)</h3>
-        <div class="doc-badge" data-hi="Orthopaedic Surgeon (हड्डी रोग एवं फ्रैक्चर विशेषज्ञ)" data-en="Orthopaedic Surgeon">
-          Orthopaedic Surgeon (हड्डी रोग एवं फ्रैक्चर विशेषज्ञ)
+        <div class="doc-badge" data-hi="Orthopaedic Surgeon — हड्डी रोग, फ्रैक्चर एवं जोड़ विशेषज्ञ" data-en="Orthopaedic Surgeon — Bone, Fracture & Joint Specialist">
+          Orthopaedic Surgeon — हड्डी रोग, फ्रैक्चर एवं जोड़ विशेषज्ञ
         </div>
-        <p data-hi="छतरपुर में हड्डी रोग, जटिल फ्रैक्चर प्रबंधन और जोड़ों के उपचार के प्रमुख विशेषज्ञ। डॉ. रवि कुमार सोनी एवं प्रशिक्षित मेडिकल स्टाफ की देखरेख में प्रत्येक मरीज़ को व्यक्तिगत और आधुनिक उपचार प्रदान किया जाता है।"
-           data-en="Leading Orthopaedic Surgeon in Chhatarpur specializing in bone disorders, complex fracture management, and joint care, supported by a dedicated medical team.">
-          छतरपुर में हड्डी रोग, जटिल फ्रैक्चर प्रबंधन और जोड़ों के उपचार के प्रमुख विशेषज्ञ। डॉ. रवि कुमार सोनी एवं प्रशिक्षित मेडिकल स्टाफ की देखरेख में प्रत्येक मरीज़ को व्यक्तिगत और आधुनिक उपचार प्रदान किया जाता है।
+        <p data-hi="डॉ. रवि कुमार सोनी छतरपुर में हड्डी रोग, जटिल फ्रैक्चर सर्जरी और ट्रॉमा प्रबंधन के प्रमुख विशेषज्ञ हैं। उनके कुशल नेतृत्व में मरीज़ों को आधुनिक तकनीक और किफायती दरों पर सर्वोत्तम इलाज मिलता है।"
+           data-en="Dr. Ravi Kumar Soni is the leading Orthopaedic Surgeon at Metro City Hospital, Chhatarpur, dedicated to providing ethical, modern, and affordable orthopaedic and surgical care.">
+          डॉ. रवि कुमार सोनी छतरपुर में हड्डी रोग, जटिल फ्रैक्चर सर्जरी और ट्रॉमा प्रबंधन के प्रमुख विशेषज्ञ हैं। उनके कुशल नेतृत्व में मरीज़ों को आधुनिक तकनीक और किफायती दरों पर सर्वोत्तम इलाज मिलता है।
         </p>
+
+        <div class="doc-qual-grid">
+          <div class="qual-chip">
+            <strong data-hi="🎓 अध्ययन एवं प्रशिक्षण (Study)" data-en="🎓 Medical Study & Training">🎓 अध्ययन एवं प्रशिक्षण (Study)</strong>
+            <span data-hi="चिकित्सा विज्ञान एवं ऑर्थोपेडिक सर्जरी (Orthopaedics & Trauma) में विशेषज्ञ डिग्री व क्लिनिकल प्रशिक्षण"
+                  data-en="Medical Degree & Specialized Clinical Training in Orthopaedics & Trauma Surgery">
+              चिकित्सा विज्ञान एवं ऑर्थोपेडिक सर्जरी (Orthopaedics & Trauma) में विशेषज्ञ डिग्री व क्लिनिकल प्रशिक्षण
+            </span>
+          </div>
+          <div class="qual-chip">
+            <strong data-hi="🩺 मुख्य विशेषज्ञता (Specialities)" data-en="🩺 Core Specialities">🩺 मुख्य विशेषज्ञता (Specialities)</strong>
+            <span data-hi="फ्रैक्चर फिक्सेशन, घुटना व कमर दर्द, गठिया, स्पाइन केयर और ट्रॉमा सर्जरी"
+                  data-en="Fracture Fixation, Knee & Back Pain, Arthritis, Spine & Trauma Care">
+              फ्रैक्चर फिक्सेशन, घुटना व कमर दर्द, गठिया, स्पाइन केयर और ट्रॉमा सर्जरी
+            </span>
+          </div>
+        </div>
+
         <button class="btn-primary" onclick="selectDeptAndScroll('Orthopaedics - Dr. Ravi Kumar Soni')"
-                data-hi="डॉ. सोनी से अपॉइंटमेंट लें" data-en="Consult Dr. Ravi Kumar Soni">डॉ. सोनी से अपॉइंटमेंट लें</button>
+                data-hi="डॉ. रवि सोनी से अपॉइंटमेंट लें" data-en="Book Appointment with Dr. Ravi Soni">डॉ. रवि सोनी से अपॉइंटमेंट लें</button>
       </div>
     </div>
   </section>
 
-  <!-- Appointment & Facilities Section -->
+  <!-- Appointment & FAQ Section -->
   <section id="appointment">
     <div class="sec-title">
-      <span data-hi="त्वरित ऑनलाइन बुकिंग" data-en="Quick Online Booking">त्वरित ऑनलाइन बुकिंग</span>
-      <h2 data-hi="अपॉइंटमेंट बुक करें एवं अस्पताल सुविधाएं" data-en="Book Appointment & Patient Facilities">अपॉइंटमेंट बुक करें एवं अस्पताल सुविधाएं</h2>
+      <span data-hi="ऑनलाइन बुकिंग एवं जानकारी" data-en="Online Booking & Info">ऑनलाइन बुकिंग एवं जानकारी</span>
+      <h2 data-hi="अपॉइंटमेंट बुक करें एवं सामान्य प्रश्न" data-en="Book Appointment & Patient FAQs">अपॉइंटमेंट बुक करें एवं सामान्य प्रश्न</h2>
     </div>
 
     <div class="booking-wrapper">
       <div class="form-card">
-        <h3 style="color: var(--primary); margin-bottom: 6px; font-size: 1.3rem;" data-hi="ऑनलाइन अपॉइंटमेंट फॉर्म" data-en="Online Appointment Form">
-          ऑनलाइन अपॉइंटमेंट फॉर्म
+        <h3 style="color: var(--primary); margin-bottom: 6px; font-size: 1.3rem;" data-hi="त्वरित अपॉइंटमेंट फॉर्म" data-en="Instant Appointment Form">
+          त्वरित अपॉइंटमेंट फॉर्म
         </h3>
         <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 20px;"
-           data-hi="नीचे विवरण भरें, सबमिट करते ही अस्पताल के रिसेप्शन पर सीधे WhatsApp के माध्यम से आपका अनुरोध भेज दिया जाएगा।"
-           data-en="Fill details below to send your appointment request directly to hospital reception via WhatsApp.">
-          नीचे विवरण भरें, सबमिट करते ही अस्पताल के रिसेप्शन पर सीधे WhatsApp के माध्यम से आपका अनुरोध भेज दिया जाएगा।
+           data-hi="नीचे जानकारी भरें, सबमिट करते ही सीधे अस्पताल के WhatsApp पर आपका अपॉइंटमेंट मैसेज खुल जाएगा।"
+           data-en="Fill details below to send your appointment request directly to hospital WhatsApp.">
+          नीचे जानकारी भरें, सबमिट करते ही सीधे अस्पताल के WhatsApp पर आपका अपॉइंटमेंट मैसेज खुल जाएगा।
         </p>
 
         <form id="aptForm" onsubmit="bookOnWhatsApp(event)">
@@ -679,6 +876,7 @@
                 <option value="Fracture Management (फ्रैक्चर प्रबंधन)">Fracture Management (फ्रैक्चर प्रबंधन)</option>
                 <option value="General Surgery (सामान्य सर्जरी)">General Surgery (सामान्य सर्जरी)</option>
                 <option value="Oncology (कैंसर उपचार)">Oncology (कैंसर उपचार)</option>
+                <option value="BP, Sugar, Thyroid & Asthma Care">BP, Sugar, Thyroid & Asthma Care</option>
               </select>
             </div>
             <div class="form-group">
@@ -691,8 +889,8 @@
           </div>
 
           <div class="form-group">
-            <label data-hi="समस्या का संक्षिप्त विवरण (वैकल्पिक)" data-en="Symptoms / Note (Optional)">समस्या का संक्षिप्त विवरण (वैकल्पिक)</label>
-            <textarea id="pNote" rows="2" placeholder="जैसे: घुटने में दर्द, फ्रैक्चर फॉलो-अप आदि"></textarea>
+            <label data-hi="समस्या का विवरण (वैकल्पिक)" data-en="Symptoms / Note (Optional)">समस्या का विवरण (वैकल्पिक)</label>
+            <textarea id="pNote" rows="2" placeholder="जैसे: घुटने में दर्द, फ्रैक्चर जांच, बीपी/शुगर परामर्श"></textarea>
           </div>
 
           <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 14px; font-size: 1rem;"
@@ -702,59 +900,65 @@
         </form>
       </div>
 
-      <div class="facility-list">
-        <div class="fac-item">
-          <span>♿</span>
-          <div>
-            <h4 data-hi="व्हीलचेयर एक्सेसिबल प्रवेश द्वार" data-en="Wheelchair Accessible Entrance">व्हीलचेयर एक्सेसिबल प्रवेश द्वार</h4>
-            <p data-hi="हड्डी रोग और बुजुर्ग मरीज़ों के लिए सुगम रैंप एवं व्हीलचेयर प्रवेश की पूरी व्यवस्था।"
-               data-en="Easy ramp and wheelchair-friendly entrance designed especially for orthopaedic and senior patients.">
-              हड्डी रोग और बुजुर्ग मरीज़ों के लिए सुगम रैंप एवं व्हीलचेयर प्रवेश की पूरी व्यवस्था।
-            </p>
+      <!-- Patient FAQ Accordion -->
+      <div>
+        <h3 style="color: var(--primary); margin-bottom: 14px; font-size: 1.22rem;" data-hi="मरीज़ों के सामान्य प्रश्न (FAQs)" data-en="Frequently Asked Questions">
+          मरीज़ों के सामान्य प्रश्न (FAQs)
+        </h3>
+        <div class="faq-box">
+          <div class="faq-item active">
+            <button class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+              <span data-hi="1. क्या अस्पताल में भर्ती होने के लिए बेड उपलब्ध रहते हैं?" data-en="1. Are beds readily available for admission?">1. क्या अस्पताल में भर्ती होने के लिए बेड उपलब्ध रहते हैं?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a" data-hi="जी हाँ, Metro City Hospital में मरीज़ों के लिए बहुत ही किफायती दरों पर स्वच्छ जनरल और प्राइवेट बेड हर समय उपलब्ध रहते हैं।"
+                 data-en="Yes, clean general and private beds are always available at very affordable rates for patients.">
+              जी हाँ, Metro City Hospital में मरीज़ों के लिए बहुत ही किफायती दरों पर स्वच्छ जनरल और प्राइवेट बेड हर समय उपलब्ध रहते हैं।
+            </div>
           </div>
-        </div>
 
-        <div class="fac-item">
-          <span>🅿️</span>
-          <div>
-            <h4 data-hi="सुविधाजनक पार्किंग (Parking)" data-en="Dedicated Parking">सुविधाजनक पार्किंग (Parking)</h4>
-            <p data-hi="मरीज़ों और परिजनों के वाहनों के लिए सुरक्षित पार्किंग स्थान उपलब्ध।"
-               data-en="Convenient parking space available for patients and accompanying family members.">
-              मरीज़ों और परिजनों के वाहनों के लिए सुरक्षित पार्किंग स्थान उपलब्ध।
-            </p>
+          <div class="faq-item">
+            <button class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+              <span data-hi="2. आपातकालीन (Emergency) सेवा किस शाखा पर उपलब्ध है?" data-en="2. Which branch provides 24x7 emergency services?">2. आपातकालीन (Emergency) सेवा किस शाखा पर उपलब्ध है?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a" data-hi="पन्ना-खजुराहो रोड (आज़ाद चौक के आगे) स्थित केंद्र पर 24 घंटे आपातकालीन एवं ट्रॉमा सेवाएं उपलब्ध हैं। आप 097706 50080 पर तुरंत कॉल कर सकते हैं।"
+                 data-en="24-hour emergency and trauma care is available at our Panna-Khajuraho Road (ahead of Azad Chowk) centre. Call 097706 50080 anytime.">
+              पन्ना-खजुराहो रोड (आज़ाद चौक के आगे) स्थित केंद्र पर 24 घंटे आपातकालीन एवं ट्रॉमा सेवाएं उपलब्ध हैं। आप 097706 50080 पर तुरंत कॉल कर सकते हैं।
+            </div>
           </div>
-        </div>
 
-        <div class="fac-item">
-          <span>🚻</span>
-          <div>
-            <h4 data-hi="स्वच्छ रेस्टरूम एवं प्रतीक्षालय" data-en="Clean Restroom & Waiting Area">स्वच्छ रेस्टरूम एवं प्रतीक्षालय</h4>
-            <p data-hi="मरीज़ों और परिजनों की सुविधा के लिए स्वच्छ रेस्टरूम और आरामदायक प्रतीक्षा क्षेत्र।"
-               data-en="Hygienic restrooms and comfortable seating areas for a stress-free visit.">
-              मरीज़ों और परिजनों की सुविधा के लिए स्वच्छ रेस्टरूम और आरामदायक प्रतीक्षा क्षेत्र।
-            </p>
+          <div class="faq-item">
+            <button class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+              <span data-hi="3. नियमित OPD का समय क्या है?" data-en="3. What are the regular OPD timings?">3. नियमित OPD का समय क्या है?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a" data-hi="नियमित OPD सेवाएं सुबह 8:00 बजे से रात 8:00 बजे तक संचालित होती हैं।"
+                 data-en="Regular OPD consultations operate daily from 8:00 AM to 8:00 PM.">
+              नियमित OPD सेवाएं सुबह 8:00 बजे से रात 8:00 बजे तक संचालित होती हैं।
+            </div>
           </div>
-        </div>
 
-        <div class="fac-item">
-          <span>👩‍⚕️</span>
-          <div>
-            <h4 data-hi="प्रशिक्षित मेडिकल एवं नर्सिंग स्टाफ" data-en="Trained Medical Staff">प्रशिक्षित मेडिकल एवं नर्सिंग स्टाफ</h4>
-            <p data-hi="परामर्श से लेकर उपचार तक अनुभवी स्टाफ द्वारा संवेदनशील देखभाल।"
-               data-en="Attentive and trained medical staff supporting patients from consultation to recovery.">
-              परामर्श से लेकर उपचार तक अनुभवी स्टाफ द्वारा संवेदनशील देखभाल।
-            </p>
+          <div class="faq-item">
+            <button class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+              <span data-hi="4. क्या बुजुर्गों और हड्डी रोग मरीज़ों के लिए व्हीलचेयर सुविधा है?" data-en="4. Is wheelchair access available for senior/ortho patients?">4. क्या बुजुर्गों और हड्डी रोग मरीज़ों के लिए व्हीलचेयर सुविधा है?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a" data-hi="जी हाँ, अस्पताल में व्हीलचेयर एक्सेसिबल प्रवेश द्वार, पार्किंग और स्वच्छ रेस्टरूम की पूरी सुविधा उपलब्ध है।"
+                 data-en="Yes, the hospital features a wheelchair-accessible entrance, dedicated parking, and hygienic restrooms.">
+              जी हाँ, अस्पताल में व्हीलचेयर एक्सेसिबल प्रवेश द्वार, पार्किंग और स्वच्छ रेस्टरूम की पूरी सुविधा उपलब्ध है।
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Dual Locations -->
+  <!-- Dual Locations with Embedded Google Maps -->
   <section id="locations">
     <div class="sec-title">
-      <span data-hi="हमारा पता" data-en="Visit Us">हमारा पता</span>
-      <h2 data-hi="छतरपुर में हमारे दोनों केंद्र" data-en="Our Centres in Chhatarpur">छतरपुर में हमारे दोनों केंद्र</h2>
+      <span data-hi="हमारी लोकेशन" data-en="Our Locations">हमारी लोकेशन</span>
+      <h2 data-hi="छतरपुर में हमारे दोनों केंद्र एवं Google Map" data-en="Both Centres in Chhatarpur & Google Maps">छतरपुर में हमारे दोनों केंद्र एवं Google Map</h2>
     </div>
 
     <div class="loc-grid">
@@ -765,33 +969,50 @@
            data-en="📍 Address: Chandrapura, Ambedkar Nagar / Raghuvansh Bhawan Road, Chhatarpur, MP – 471001">
           📍 पता: चंद्रपुरा, अंबेडकर नगर / रघुवंश भवन रोड, छतरपुर, मध्य प्रदेश – 471001
         </p>
-        <p><strong data-hi="समय:" data-en="Timings:">समय:</strong> सुबह 8:00 – रात 8:00 बजे</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Metro+City+Hospital+Chandrapura+Chhatarpur+471001" target="_blank" class="btn-primary"
-           data-hi="🗺️ Google Map पर देखें" data-en="🗺️ Open in Google Maps">🗺️ Google Map पर देखें</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Metro+City+Hospital+Chandrapura+Ambedkar+Nagar+Raghuvansh+Bhawan+Road+Chhatarpur+471001" target="_blank" class="btn-primary"
+           data-hi="🗺️ Google Map ऐप में खोलें" data-en="🗺️ Open in Google Maps">🗺️ Google Map ऐप में खोलें</a>
+        <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Chandrapura%20Ambedkar%20Nagar%20Chhatarpur%20471001&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
       </div>
 
       <div class="loc-card">
-        <span class="loc-tag tag-emg" data-hi="🚨 आपातकालीन सुविधा उपलब्ध" data-en="🚨 Emergency Services Available">🚨 आपातकालीन सुविधा उपलब्ध</span>
+        <span class="loc-tag tag-emg" data-hi="🚨 24 घंटे आपातकालीन सुविधा उपलब्ध" data-en="🚨 24x7 Emergency Available">🚨 24 घंटे आपातकालीन सुविधा उपलब्ध</span>
         <h3 data-hi="2. पन्ना-खजुराहो रोड शाखा" data-en="2. Panna-Khajuraho Road Branch">2. पन्ना-खजुराहो रोड शाखा</h3>
         <p data-hi="📍 पता: पन्ना-खजुराहो रोड (आज़ाद चौक के आगे), छतरपुर, मध्य प्रदेश"
            data-en="📍 Address: Panna-Khajuraho Road (Ahead of Azad Chowk), Chhatarpur, MP">
           📍 पता: पन्ना-खजुराहो रोड (आज़ाद चौक के आगे), छतरपुर, मध्य प्रदेश
         </p>
-        <p><strong data-hi="सुविधा:" data-en="Services:">सुविधा:</strong> इमरजेंसी, फ्रैक्चर केयर, सर्जरी एवं ऑन्कोलॉजी</p>
         <a href="https://www.google.com/maps/search/?api=1&query=Metro+City+Hospital+Panna+Khajuraho+Road+Azad+Chowk+Chhatarpur" target="_blank" class="btn-primary"
-           data-hi="🗺️ Google Map पर देखें" data-en="🗺️ Open in Google Maps">🗺️ Google Map पर देखें</a>
+           data-hi="🗺️ Google Map ऐप में खोलें" data-en="🗺️ Open in Google Maps">🗺️ Google Map ऐप में खोलें</a>
+        <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Azad%20Chowk%20Panna%20Khajuraho%20Road%20Chhatarpur&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
       </div>
     </div>
   </section>
+
+  <!-- Service Long Description Modal -->
+  <div class="modal-backdrop" id="serviceModal" onclick="if(event.target===this) closeServiceModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeServiceModal()">✕</button>
+      <span class="loc-tag tag-opd" id="mTag">विशेषज्ञ चिकित्सा विभाग</span>
+      <h3 id="mTitle">Service Title</h3>
+      <p id="mDesc">Detailed description goes here.</p>
+      <ul class="modal-highlights" id="mPoints"></ul>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <button class="btn-primary" id="mBookBtn" data-hi="📅 इस सेवा के लिए अपॉइंटमेंट बुक करें" data-en="📅 Book Appointment for This Service">📅 इस सेवा के लिए अपॉइंटमेंट बुक करें</button>
+        <a href="tel:09770650080" class="btn-emergency" style="padding: 10px 18px; font-size: 0.9rem;">📞 097706 50080</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer>
     <p><strong>Metro City Hospital, Chhatarpur (M.P.)</strong></p>
     <p style="margin: 8px 0;">चंद्रपुरा (अंबेडकर नगर / रघुवंश भवन रोड, 471001) • पन्ना-खजुराहो रोड (आज़ाद चौक के आगे)</p>
-    <p>Helpline & Appointments: <a href="tel:09770650080" style="color: #fde047; text-decoration: none; font-weight: 700;">097706 50080</a></p>
+    <p>24x7 Helpline & Appointments: <a href="tel:09770650080" style="color: #fde047; text-decoration: none; font-weight: 700;">097706 50080</a></p>
   </footer>
 
-  <!-- Mobile Sticky Bottom Bar -->
+  <!-- Mobile Bottom Sticky Bar -->
   <div class="mobile-bar">
     <a href="tel:09770650080" class="m-call">📞 Call Now</a>
     <a href="#appointment" class="m-book">📅 Book Appointment</a>
@@ -800,18 +1021,184 @@
   <script>
     document.getElementById('pDate').min = new Date().toISOString().split('T')[0];
 
-    function filterServices(category, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      document.querySelectorAll('.srv-card').forEach(card => {
-        if (category === 'all' || card.dataset.cat === category) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
+    // Detailed Long Descriptions for Services Dropdown & Cards
+    const serviceDetails = {
+      ortho: {
+        deptValue: 'Orthopaedics - Dr. Ravi Kumar Soni',
+        hi: {
+          tag: 'हड्डी एवं जोड़ रोग विभाग',
+          title: 'हड्डी रोग (Orthopaedics) — संपूर्ण परामर्श एवं उपचार',
+          desc: 'Metro City Hospital में डॉ. रवि कुमार सोनी के नेतृत्व में हड्डियों, जोड़ों, मांसपेशियों और रीढ़ की हड्डी से जुड़ी सभी समस्याओं का आधुनिक मशीनरी और सटीक जांच के माध्यम से इलाज किया जाता है। चाहे पुराना घुटने का दर्द हो, कमर दर्द (Slip Disc/Sciatica) या गठिया (Arthritis), यहाँ हर मरीज़ को व्यक्तिगत उपचार योजना दी जाती है।',
+          points: [
+            'घुटने, कूल्हे, कंधे और जोड़ों के पुराने दर्द व गठिया का आधुनिक इलाज',
+            'कमर दर्द, गर्दन दर्द (Cervical) और रीढ़ की हड्डी की समस्याओं का समाधान',
+            'कम खर्च में फिजियोथेरेपी मार्गदर्शन एवं दवाओं द्वारा सुरक्षित रिकवरी',
+            'व्हीलचेयर एक्सेसिबल ओपीडी और किफायती दरों पर बेड सुविधा'
+          ]
+        },
+        en: {
+          tag: 'Bone & Joint Speciality',
+          title: 'Orthopaedics — Comprehensive Consultation & Care',
+          desc: 'Led by Dr. Ravi Kumar Soni at Metro City Hospital, our Orthopaedics department provides accurate diagnosis and modern treatment for bone, joint, muscle, and spine disorders. From chronic knee pain and arthritis to slip disc and sciatica, every patient receives personalized care.',
+          points: [
+            'Advanced treatment for knee, hip, shoulder pain & arthritis',
+            'Specialized care for lower back pain, cervical spondylosis & spine issues',
+            'Non-surgical & surgical management with structured recovery plans',
+            'Wheelchair-accessible OPD & low-cost inpatient bed facility'
+          ]
         }
+      },
+      fracture: {
+        deptValue: 'Fracture Management (फ्रैक्चर प्रबंधन)',
+        hi: {
+          tag: 'ट्रॉमा एवं आपातकालीन हड्डी उपचार',
+          title: 'फ्रैक्चर प्रबंधन (Fracture & Trauma Management)',
+          desc: 'सड़क दुर्घटना, गिरने या खेल की चोट से होने वाले साधारण और जटिल फ्रैक्चर के लिए Metro City Hospital में त्वरित ट्रॉमा केयर उपलब्ध है। आधुनिक सर्जिकल उपकरणों और इम्प्लांट तकनीक की मदद से हड्डी को सही स्थिति में जोड़कर मरीज़ को जल्द सामान्य जीवन में लौटने में मदद की जाती है।',
+          points: [
+            '24 घंटे इमरजेंसी ट्रॉमा और फ्रैक्चर प्राथमिक उपचार (पन्ना-खजुराहो रोड केंद्र)',
+            'आधुनिक प्लास्टर कास्टिंग एवं न्यूनतम चीरे वाली सर्जिकल फिक्सेशन (Plates/Rods)',
+            'बच्चों और बुजुर्गों के नाज़ुक फ्रैक्चर की विशेष देखभाल',
+            'ऑपरेशन के बाद किफायती बेड और नियमित फॉलो-अप निगरानी'
+          ]
+        },
+        en: {
+          tag: 'Trauma & Emergency Bone Care',
+          title: 'Fracture & Trauma Management',
+          desc: 'Metro City Hospital delivers rapid, precision trauma care for simple and complex bone fractures caused by accidents or falls. Using modern surgical fixation techniques and sterile operating systems, we ensure proper bone alignment and faster recovery.',
+          points: [
+            '24x7 emergency trauma & fracture stabilization at Panna-Khajuraho Rd',
+            'Modern plaster casting and precision surgical internal fixation',
+            'Dedicated care for pediatric and geriatric bone injuries',
+            'Affordable post-surgery admission beds and regular follow-ups'
+          ]
+        }
+      },
+      surgery: {
+        deptValue: 'General Surgery (सामान्य सर्जरी)',
+        hi: {
+          tag: 'शल्य चिकित्सा विभाग',
+          title: 'सामान्य सर्जरी (General Surgery) — सुरक्षित आधुनिक ऑपरेशन',
+          desc: 'अस्पताल में अनुभवी सर्जनों और प्रशिक्षित मेडिकल स्टाफ की निगरानी में सभी प्रकार की सामान्य शल्य चिकित्सा सुरक्षित वातावरण में की जाती है। ऑपरेशन से पहले संपूर्ण जांच और ऑपरेशन के बाद किफायती वार्ड में मरीज़ की निरंतर देखभाल सुनिश्चित की जाती है।',
+          points: [
+            'आधुनिक मशीनरी और उच्च स्टरलाइजेशन मानकों वाला ऑपरेशन थिएटर',
+            'हर्निया, अपेंडिक्स, पित्ताशय (Gallbladder) व अन्य सामान्य सर्जरी परामर्श',
+            'ऑपरेशन के बाद दर्द प्रबंधन और तेज़ रिकवरी के लिए प्रशिक्षित नर्सिंग टीम',
+            'बेहद किफायती दरों पर जनरल एवं प्राइवेट बेड की उपलब्धता'
+          ]
+        },
+        en: {
+          tag: 'Surgical Care Department',
+          title: 'General Surgery — Safe & Modern Surgical Procedures',
+          desc: 'Our General Surgery unit performs safe, reliable surgical procedures supported by modern medical machinery and experienced clinical staff. Pre-operative evaluation and attentive post-operative inpatient care ensure smooth healing.',
+          points: [
+            'Modern operating theatre with strict infection-control protocols',
+            'Consultation & surgery for hernia, appendix, soft-tissue & abdominal conditions',
+            '24x7 trained nursing supervision during post-operative recovery',
+            'Economical general and private room bed options'
+          ]
+        }
+      },
+      oncology: {
+        deptValue: 'Oncology (कैंसर उपचार)',
+        hi: {
+          tag: 'कैंसर निदान एवं परामर्श',
+          title: 'ऑन्कोलॉजी (Oncology — कैंसर उपचार एवं परामर्श)',
+          desc: 'कैंसर की समय पर पहचान और सही दिशा में उपचार जीवन रक्षा के लिए अत्यंत महत्वपूर्ण है। Metro City Hospital में मरीज़ों को प्रारंभिक जांच, बायोप्सी/रिपोर्ट मूल्यांकन, और विशेषज्ञ ऑन्कोलॉजी परामर्श एक ही स्थान पर संवेदनशील वातावरण में उपलब्ध कराया जाता है।',
+          points: [
+            'कैंसर के प्रारंभिक लक्षणों की पहचान एवं विशेषज्ञ स्क्रीनिंग परामर्श',
+            'हड्डी, सॉफ्ट-टिश्यू और सामान्य ट्यूमर का सटीक क्लिनिकल मूल्यांकन',
+            'मरीज़ और परिजनों के लिए विस्तृत उपचार योजना एवं सहयोगी देखभाल',
+            'आरामदायक और स्वच्छ परिसर में व्यक्तिगत परामर्श'
+          ]
+        },
+        en: {
+          tag: 'Cancer Screening & Care',
+          title: 'Oncology — Cancer Consultation & Treatment Support',
+          desc: 'Early detection and structured medical guidance are vital in cancer care. Metro City Hospital provides compassionate oncology screening, diagnostic evaluation, and specialist treatment planning for patients and their families.',
+          points: [
+            'Early cancer screening and specialist clinical consultation',
+            'Evaluation of bone, soft-tissue, and general oncology conditions',
+            'Structured treatment guidance and supportive inpatient care',
+            'Clean, calm, and patient-friendly consultation environment'
+          ]
+        }
+      },
+      chronic: {
+        deptValue: 'BP, Sugar, Thyroid & Asthma Care',
+        hi: {
+          tag: 'जनरल मेडिसिन एवं क्रॉनिक केयर',
+          title: 'बीपी, शुगर, थाइराइड एवं दमा (Asthma) का संपूर्ण उपचार',
+          desc: 'मधुमेह (Sugar/Diabetes), उच्च रक्तचाप (BP), थाइराइड असंतुलन और सांस/दमा (Asthma) जैसी बीमारियों को नियमित जांच और सही दवाओं से पूरी तरह नियंत्रित रखा जा सकता है। अस्पताल में आधुनिक डायग्नोस्टिक मशीनरी द्वारा सटीक जांच और दीर्घकालिक स्वास्थ्य प्रबंधन किया जाता है।',
+          points: [
+            'ब्लड शुगर (Diabetes) और HbA1c जांच के साथ आहार व दवा नियंत्रण',
+            'हाई/लो ब्लड प्रेशर (BP) की नियमित निगरानी एवं हृदय सुरक्षा परामर्श',
+            'थाइराइड (Hypo/Hyperthyroidism) का सटीक हार्मोनल उपचार',
+            'दमा (Asthma) और सांस फूलने की समस्या के लिए नेबुलाइजेशन व इमरजेंसी सहायता'
+          ]
+        },
+        en: {
+          tag: 'General Medicine & Chronic Care',
+          title: 'Complete Care for BP, Sugar, Thyroid & Asthma',
+          desc: 'Chronic conditions like Diabetes (Sugar), Hypertension (BP), Thyroid disorders, and Asthma require consistent monitoring and tailored medication. Our medical team provides accurate diagnostics and effective long-term control.',
+          points: [
+            'Blood Sugar & Diabetes management with diet and medication guidance',
+            'Blood Pressure monitoring and cardiovascular risk prevention',
+            'Thyroid disorder diagnosis and balanced hormonal therapy',
+            'Asthma & respiratory care including nebulization and emergency support'
+          ]
+        }
+      }
+    };
+
+    let currentLang = 'hi';
+
+    function openServiceModal(key) {
+      closeAllMenus();
+      const item = serviceDetails[key];
+      const data = item[currentLang];
+      document.getElementById('mTag').innerText = data.tag;
+      document.getElementById('mTitle').innerText = data.title;
+      document.getElementById('mDesc').innerText = data.desc;
+
+      const ul = document.getElementById('mPoints');
+      ul.innerHTML = '';
+      data.points.forEach(pt => {
+        const li = document.createElement('li');
+        li.innerText = pt;
+        ul.appendChild(li);
       });
+
+      document.getElementById('mBookBtn').onclick = () => {
+        closeServiceModal();
+        selectDeptAndScroll(item.deptValue);
+      };
+
+      document.getElementById('serviceModal').classList.add('show');
     }
+
+    function closeServiceModal() {
+      document.getElementById('serviceModal').classList.remove('show');
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('mainNav').classList.toggle('mobile-open');
+    }
+
+    function toggleMobileDropdown(btn) {
+      const parent = btn.parentElement;
+      const wasOpen = parent.classList.contains('open');
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('open'));
+      if (!wasOpen) parent.classList.add('open');
+    }
+
+    function closeAllMenus() {
+      document.getElementById('mainNav').classList.remove('mobile-open');
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('open'));
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('header')) closeAllMenus();
+    });
 
     function selectDeptAndScroll(deptName) {
       const select = document.getElementById('pDept');
@@ -845,7 +1232,6 @@
       window.open(`https://wa.me/919770650080?text=${msg}`, '_blank');
     }
 
-    let currentLang = 'hi';
     function toggleLanguage() {
       currentLang = currentLang === 'hi' ? 'en' : 'hi';
       document.getElementById('langToggle').innerText = currentLang === 'hi' ? 'English' : 'हिंदी';
