@@ -5,232 +5,470 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Metro City Hospital | Chhatarpur - Orthopaedics, Surgery & Oncology</title>
   <meta name="description" content="Metro City Hospital Chhatarpur (Chandrapura & Panna-Khajuraho Road). Specialist care in Orthopaedics, Fracture Management, General Surgery & Oncology led by Dr. Ravi Kumar Soni. Call 097706 50080." />
+  
+  <!-- Premium Fonts for English & Hindi -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --primary: #0b4f6c;
-      --primary-dark: #07364a;
-      --secondary: #15803d;
-      --secondary-hover: #166534;
-      --accent: #d97706;
+      --primary: #0a3d62;        /* Deep Clinical Navy */
+      --primary-light: #135482;
+      --secondary: #0e9f6e;      /* Medical Emerald Green */
+      --secondary-dark: #057a55;
+      --accent: #f59e0b;         /* Warm Gold Highlight */
       --danger: #dc2626;
-      --bg-light: #f8fafc;
-      --text-dark: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
+      --bg-page: #f4f8fb;        /* Soft Hospital Tint */
+      --bg-mint: #ecfdf5;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --border: #dce6f0;
+      --shadow-sm: 0 4px 14px rgba(10, 61, 98, 0.06);
+      --shadow-lg: 0 16px 36px rgba(10, 61, 98, 0.11);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-      color: var(--text-dark);
-      background: #ffffff;
-      line-height: 1.6;
+      font-family: 'Inter', 'Hind', 'Noto Sans Devanagari', sans-serif;
+      color: var(--text-main);
+      background: var(--bg-page);
+      line-height: 1.65;
       overflow-x: hidden;
-      padding-bottom: 70px;
+      padding-bottom: 72px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Emergency Top Strip */
+    h1, h2, h3, h4, .brand-title {
+      font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+      letter-spacing: -0.015em;
+    }
+
+    /* Top Emergency Bar */
     .top-bar {
-      background: var(--primary-dark);
-      color: #fff;
-      font-size: 0.85rem;
+      background: linear-gradient(90deg, #062840, #0a3d62);
+      color: #f8fafc;
+      font-size: 0.84rem;
       padding: 8px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
     }
-    .top-bar a { color: #fde047; text-decoration: none; font-weight: 700; }
+    .top-bar a {
+      color: #fde047;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
 
-    /* Sticky Navbar */
+    /* Sticky Glass Header */
     header {
       position: sticky;
       top: 0;
       z-index: 999;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 10px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      box-shadow: 0 2px 12px rgba(10, 61, 98, 0.04);
     }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
     .brand img {
-      width: 52px; height: 52px; object-fit: contain; border-radius: 50%;
-      border: 2px solid var(--secondary); background: #fff;
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 2px solid var(--secondary);
+      background: #fff;
+      padding: 2px;
+      box-shadow: 0 3px 10px rgba(14, 159, 110, 0.18);
     }
-    .brand-text h1 { font-size: 1.15rem; color: var(--primary); font-weight: 800; line-height: 1.2; }
-    .brand-text span { font-size: 0.78rem; color: var(--secondary); font-weight: 600; }
+    .brand-text .brand-title {
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--secondary-dark);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--secondary); }
 
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .lang-btn {
-      background: var(--bg-light); border: 1.5px solid var(--primary); color: var(--primary);
-      padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.85rem;
-      transition: 0.2s;
+      background: #f1f5f9;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.84rem;
+      transition: all 0.2s;
     }
     .lang-btn:hover { background: var(--primary); color: #fff; }
-    .btn-primary {
-      background: var(--secondary); color: #fff; padding: 10px 18px; border-radius: 8px;
-      text-decoration: none; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer;
-      transition: transform 0.2s, background 0.2s; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .btn-primary:hover { background: var(--secondary-hover); transform: translateY(-2px); }
 
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(135deg, rgba(7, 54, 74, 0.92), rgba(11, 79, 108, 0.88)),
-                  url('banner.jpg') center/cover no-repeat;
+    .btn-primary {
+      background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
       color: #fff;
-      padding: 65px 5% 75px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 16px rgba(14, 159, 110, 0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(14, 159, 110, 0.35);
+    }
+
+    /* Hero Banner with Balanced Overlay so metro_banner.jpg looks crisp */
+    .hero {
+      position: relative;
+      background: linear-gradient(105deg, rgba(6, 40, 64, 0.86) 0%, rgba(10, 61, 98, 0.72) 55%, rgba(14, 159, 110, 0.45) 100%),
+                  url('./metro_banner.jpg') center center/cover no-repeat;
+      color: #fff;
+      padding: 78px 5% 92px;
       text-align: center;
     }
     .hero-badge {
-      display: inline-block; background: rgba(217, 119, 6, 0.2); border: 1px solid #fbbf24;
-      color: #fde047; padding: 5px 14px; border-radius: 50px; font-size: 0.82rem; font-weight: 700;
-      margin-bottom: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(253, 224, 71, 0.6);
+      color: #fef08a;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 18px;
     }
-    .hero h2 { font-size: clamp(1.7rem, 4vw, 2.7rem); font-weight: 800; max-width: 820px; margin: 0 auto 14px; line-height: 1.25; }
-    .hero p { font-size: 1.05rem; max-width: 680px; margin: 0 auto 28px; color: #e2e8f0; }
+    .hero h1 {
+      font-size: clamp(1.85rem, 4.2vw, 3rem);
+      font-weight: 800;
+      max-width: 860px;
+      margin: 0 auto 16px;
+      line-height: 1.24;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+    }
+    .hero p {
+      font-size: 1.08rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      color: #f1f5f9;
+      font-weight: 400;
+    }
     .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
     .btn-emergency {
-      background: var(--danger); color: #fff; padding: 12px 22px; border-radius: 8px;
-      text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
-      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4); transition: 0.2s;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+      padding: 13px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.38);
+      transition: 0.25s;
     }
-    .btn-emergency:hover { background: #b91c1c; transform: translateY(-2px); }
+    .btn-emergency:hover { transform: translateY(-2px); filter: brightness(1.06); }
 
-    /* Info Strip */
+    /* Key Highlights Floating Cards */
     .highlights {
-      max-width: 1140px; margin: -35px auto 40px; padding: 0 5%;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px;
+      max-width: 1160px;
+      margin: -42px auto 30px;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 18px;
+      position: relative;
+      z-index: 10;
     }
     .h-card {
-      background: #fff; padding: 20px; border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07); border-top: 4px solid var(--secondary);
+      background: var(--surface);
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      border-top: 4px solid var(--secondary);
+      transition: transform 0.25s;
     }
-    .h-card h3 { font-size: 0.95rem; color: var(--primary); margin-bottom: 4px; }
-    .h-card p { font-size: 0.88rem; color: var(--text-muted); font-weight: 500; }
+    .h-card:hover { transform: translateY(-4px); }
+    .h-card h3 { font-size: 1rem; color: var(--primary); margin-bottom: 5px; font-weight: 700; }
+    .h-card p { font-size: 0.9rem; color: var(--text-sub); font-weight: 500; }
 
-    /* Section Common */
-    section { padding: 55px 5%; max-width: 1180px; margin: 0 auto; }
-    .sec-title { text-align: center; margin-bottom: 36px; }
-    .sec-title span { color: var(--secondary); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
-    .sec-title h2 { font-size: 1.85rem; color: var(--primary); margin-top: 4px; }
+    /* Sections */
+    section { padding: 60px 5%; max-width: 1180px; margin: 0 auto; }
+    .sec-title { text-align: center; margin-bottom: 38px; }
+    .sec-title span {
+      display: inline-block;
+      background: var(--bg-mint);
+      color: var(--secondary-dark);
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+    .sec-title h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); color: var(--primary); font-weight: 800; }
 
-    /* Interactive Services Tabs */
-    .service-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    /* Filter Tabs */
+    .service-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
     .tab-btn {
-      padding: 10px 18px; border-radius: 50px; border: 1.5px solid var(--border);
-      background: var(--bg-light); color: var(--text-dark); font-weight: 700; cursor: pointer;
-      transition: 0.25s; font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-size: 0.92rem;
     }
-    .tab-btn.active, .tab-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(10, 61, 98, 0.2);
+    }
 
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 20px; }
+    /* Services Cards */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
     .srv-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px;
-      transition: all 0.25s ease; position: relative;
-    }
-    .srv-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(11, 79, 108, 0.1); border-color: var(--secondary); }
-    .srv-icon {
-      width: 48px; height: 48px; background: #ecfdf5; color: var(--secondary);
-      border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem; margin-bottom: 14px;
-    }
-    .srv-card h3 { font-size: 1.15rem; color: var(--primary); margin-bottom: 8px; }
-    .srv-card p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px; }
-    .srv-link { color: var(--secondary); font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; }
-
-    /* Doctor Section */
-    .doctor-box {
-      background: var(--bg-light); border-radius: 18px; padding: 32px;
-      display: grid; grid-template-columns: 1fr 2fr; gap: 28px; align-items: center;
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .srv-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--secondary);
+    }
+    .srv-icon {
+      width: 54px;
+      height: 54px;
+      background: var(--bg-mint);
+      color: var(--secondary);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      margin-bottom: 16px;
+    }
+    .srv-card h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 10px; font-weight: 700; }
+    .srv-card p { font-size: 0.94rem; color: var(--text-sub); margin-bottom: 18px; }
+    .srv-link {
+      color: var(--secondary-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .srv-link:hover { color: var(--primary); }
+
+    /* Lead Doctor Section */
+    .doctor-box {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+      border-radius: 20px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      align-items: center;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
     }
     .doc-img-wrap {
-      text-align: center; background: #fff; padding: 16px; border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      text-align: center;
+      background: #fff;
+      padding: 14px;
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
     }
     .doc-img-wrap img {
-      width: 160px; height: 160px; border-radius: 50%; object-fit: cover;
-      border: 4px solid var(--primary); background: #e0f2fe;
+      width: 190px;
+      height: 210px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: top center;
+      border: 3px solid var(--secondary);
+      background: #e0f2fe;
     }
-    .doc-info h3 { font-size: 1.5rem; color: var(--primary); }
+    .doc-info h3 { font-size: 1.65rem; color: var(--primary); font-weight: 800; }
     .doc-badge {
-      display: inline-block; background: #dcfce7; color: var(--secondary);
-      padding: 4px 12px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; margin: 6px 0 12px;
+      display: inline-block;
+      background: var(--bg-mint);
+      color: var(--secondary-dark);
+      border: 1px solid #a7f3d0;
+      padding: 5px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin: 8px 0 14px;
     }
-    .doc-info p { color: var(--text-muted); margin-bottom: 16px; }
+    .doc-info p { color: var(--text-sub); margin-bottom: 20px; font-size: 0.98rem; }
 
-    /* Appointment + Facilities Two-Column */
+    /* Appointment + Facilities */
     .booking-wrapper {
-      display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: start;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 30px;
+      align-items: start;
     }
     .form-card {
-      background: #fff; padding: 28px; border-radius: 16px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08); border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
     }
-    .form-group { margin-bottom: 15px; }
-    .form-group label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; color: var(--text-dark); }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; color: var(--text-main); }
     .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 8px;
-      font-family: inherit; font-size: 0.95rem; transition: 0.2s;
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      transition: all 0.2s;
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      outline: none; border-color: var(--primary);
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(10, 61, 98, 0.1);
     }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
-    .facility-list { display: grid; gap: 14px; }
+    .facility-list { display: grid; gap: 16px; }
     .fac-item {
-      background: var(--bg-light); padding: 16px; border-radius: 12px;
-      display: flex; align-items: flex-start; gap: 14px; border-left: 4px solid var(--primary);
+      background: var(--surface);
+      padding: 18px;
+      border-radius: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      box-shadow: var(--shadow-sm);
     }
-    .fac-item span { font-size: 1.5rem; }
-    .fac-item h4 { font-size: 1rem; color: var(--primary); }
-    .fac-item p { font-size: 0.86rem; color: var(--text-muted); }
+    .fac-item span { font-size: 1.6rem; }
+    .fac-item h4 { font-size: 1.04rem; color: var(--primary); margin-bottom: 3px; }
+    .fac-item p { font-size: 0.89rem; color: var(--text-sub); }
 
-    /* Dual Location Cards */
-    .loc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    /* Dual Locations */
+    .loc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
     .loc-card {
-      background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 24px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: 0.25s;
     }
+    .loc-card:hover { box-shadow: var(--shadow-lg); }
     .loc-tag {
-      display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem;
-      font-weight: 700; margin-bottom: 10px;
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
     .tag-opd { background: #e0f2fe; color: var(--primary); }
     .tag-emg { background: #fee2e2; color: var(--danger); }
-    .loc-card h3 { font-size: 1.2rem; color: var(--text-dark); margin-bottom: 8px; }
-    .loc-card p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px; }
+    .loc-card h3 { font-size: 1.25rem; color: var(--text-main); margin-bottom: 10px; }
+    .loc-card p { font-size: 0.95rem; color: var(--text-sub); margin-bottom: 14px; }
 
     /* Footer */
     footer {
-      background: var(--primary-dark); color: #cbd5e1; text-align: center;
-      padding: 30px 5%; font-size: 0.9rem;
+      background: #062840;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 36px 5%;
+      font-size: 0.92rem;
     }
-    footer strong { color: #fff; }
+    footer strong { color: #fff; font-size: 1.05rem; }
 
-    /* Mobile Floating Action Bar */
+    /* Mobile Sticky Bottom Bar */
     .mobile-bar {
-      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
-      background: #fff; box-shadow: 0 -4px 15px rgba(0,0,0,0.12);
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: #fff;
+      box-shadow: 0 -4px 18px rgba(0,0,0,0.14);
       grid-template-columns: 1fr 1fr;
     }
     .mobile-bar a {
-      padding: 14px; text-align: center; text-decoration: none; font-weight: 700;
-      font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 15px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
     }
     .m-call { background: var(--primary); color: #fff; }
     .m-book { background: var(--secondary); color: #fff; }
 
-    @media (max-width: 768px) {
+    @media (max-width: 850px) {
+      .nav-links { display: none; }
       .doctor-box, .booking-wrapper, .form-row { grid-template-columns: 1fr; }
+      .doc-img-wrap img { width: 165px; height: 180px; }
       .mobile-bar { display: grid; }
       .nav-actions .btn-primary { display: none; }
     }
@@ -240,9 +478,9 @@
 
   <!-- Top Emergency Bar -->
   <div class="top-bar">
-    <span data-hi="🕒 नियमित OPD: सुबह 8:00 – रात 8:00 बजे | आपातकालीन सेवा उपलब्ध"
-          data-en="🕒 Regular OPD: 8:00 AM – 8:00 PM | Emergency Care Available">
-      🕒 नियमित OPD: सुबह 8:00 – रात 8:00 बजे | आपातकालीन सेवा उपलब्ध
+    <span data-hi="🕒 नियमित OPD: सुबह 8:00 – रात 8:00 बजे | पन्ना-खजुराहो रोड केंद्र पर आपातकालीन सेवा"
+          data-en="🕒 Regular OPD: 8:00 AM – 8:00 PM | Emergency Care at Panna-Khajuraho Rd">
+      🕒 नियमित OPD: सुबह 8:00 – रात 8:00 बजे | पन्ना-खजुराहो रोड केंद्र पर आपातकालीन सेवा
     </span>
     <span>📞 Helpline: <a href="tel:09770650080">097706 50080</a></span>
   </div>
@@ -250,12 +488,20 @@
   <!-- Header -->
   <header>
     <a href="#" class="brand">
-      <img src="logo.png" alt="Metro City Hospital Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/4320/4320371.png'">
+      <img src="./metro_logo.png" alt="Metro City Hospital Logo">
       <div class="brand-text">
-        <h1>METRO CITY HOSPITAL</h1>
+        <div class="brand-title">METRO CITY HOSPITAL</div>
         <span data-hi="छतरपुर, मध्य प्रदेश (471001)" data-en="Chhatarpur, Madhya Pradesh (471001)">छतरपुर, मध्य प्रदेश (471001)</span>
       </div>
     </a>
+
+    <nav class="nav-links">
+      <a href="#services" data-hi="सेवाएं" data-en="Services">सेवाएं</a>
+      <a href="#doctor" data-hi="डॉ. रवि सोनी" data-en="Dr. Ravi Soni">डॉ. रवि सोनी</a>
+      <a href="#appointment" data-hi="सुविधाएं" data-en="Facilities">सुविधाएं</a>
+      <a href="#locations" data-hi="पता" data-en="Locations">पता</a>
+    </nav>
+
     <div class="nav-actions">
       <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">English</button>
       <a href="#appointment" class="btn-primary" data-hi="अपॉइंटमेंट बुक करें" data-en="Book Appointment">अपॉइंटमेंट बुक करें</a>
@@ -264,19 +510,19 @@
 
   <!-- Hero Section -->
   <div class="hero">
-    <div class="hero-badge" data-hi="★ छतरपुर का भरोसेमंद मल्टी-स्पेशलिटी स्वास्थ्य केंद्र" data-en="★ Trusted Healthcare & Orthopaedic Centre in Chhatarpur">
-      ★ छतरपुर का भरोसेमंद मल्टी-स्पेशलिटी स्वास्थ्य केंद्र
+    <div class="hero-badge" data-hi="★ छतरपुर का प्रमुख हड्डी रोग एवं मल्टी-स्पेशलिटी केंद्र" data-en="★ Leading Orthopaedic & Multi-Speciality Care in Chhatarpur">
+      ★ छतरपुर का प्रमुख हड्डी रोग एवं मल्टी-स्पेशलिटी केंद्र
     </div>
-    <h2 data-hi="उन्नत हड्डी रोग, फ्रैक्चर प्रबंधन, सर्जरी और कैंसर उपचार"
+    <h1 data-hi="उन्नत हड्डी रोग, फ्रैक्चर प्रबंधन, सर्जरी और कैंसर उपचार"
         data-en="Advanced Orthopaedics, Fracture Care, Surgery & Oncology">
       उन्नत हड्डी रोग, फ्रैक्चर प्रबंधन, सर्जरी और कैंसर उपचार
-    </h2>
-    <p data-hi="प्रमुख हड्डी रोग विशेषज्ञ डॉ. रवि कुमार सोनी एवं अनुभवी मेडिकल टीम के मार्गदर्शन में आधुनिक परामर्श और सुरक्षित उपचार।"
-       data-en="Modern medical consultation and treatment under the leadership of Orthopaedic Surgeon Dr. Ravi Kumar Soni and trained medical staff.">
-      प्रमुख हड्डी रोग विशेषज्ञ डॉ. रवि कुमार सोनी एवं अनुभवी मेडिकल टीम के मार्गदर्शन में आधुनिक परामर्श और सुरक्षित उपचार।
+    </h1>
+    <p data-hi="प्रमुख हड्डी रोग विशेषज्ञ डॉ. रवि कुमार सोनी एवं प्रशिक्षित मेडिकल टीम के मार्गदर्शन में आधुनिक परामर्श और सुरक्षित उपचार।"
+       data-en="Modern consultation and trusted surgical care led by Orthopaedic Surgeon Dr. Ravi Kumar Soni and trained medical staff.">
+      प्रमुख हड्डी रोग विशेषज्ञ डॉ. रवि कुमार सोनी एवं प्रशिक्षित मेडिकल टीम के मार्गदर्शन में आधुनिक परामर्श और सुरक्षित उपचार।
     </p>
     <div class="hero-btns">
-      <a href="#appointment" class="btn-primary" style="padding: 13px 24px; font-size: 1rem;"
+      <a href="#appointment" class="btn-primary" style="padding: 13px 26px; font-size: 1rem;"
          data-hi="📅 ऑनलाइन अपॉइंटमेंट बुक करें" data-en="📅 Book Online Appointment">📅 ऑनलाइन अपॉइंटमेंट बुक करें</a>
       <a href="tel:09770650080" class="btn-emergency"
          data-hi="🚑 आपातकालीन कॉल: 097706 50080" data-en="🚑 Emergency Call: 097706 50080">🚑 आपातकालीन कॉल: 097706 50080</a>
@@ -286,19 +532,19 @@
   <!-- Highlights Strip -->
   <div class="highlights">
     <div class="h-card">
-      <h3 data-hi="⏰ OPD समय" data-en="⏰ OPD Timings">⏰ OPD समय</h3>
+      <h3 data-hi="⏰ नियमित OPD समय" data-en="⏰ Regular OPD Hours">⏰ नियमित OPD समय</h3>
       <p data-hi="सुबह 8:00 बजे से रात 8:00 बजे तक" data-en="8:00 AM to 8:00 PM Daily">सुबह 8:00 बजे से रात 8:00 बजे तक</p>
     </div>
     <div class="h-card">
-      <h3 data-hi="🚨 इमरजेंसी सुविधा" data-en="🚨 Emergency Care">🚨 इमरजेंसी सुविधा</h3>
+      <h3 data-hi="🚨 आपातकालीन सेवा" data-en="🚨 Emergency Services">🚨 आपातकालीन सेवा</h3>
       <p data-hi="पन्ना-खजुराहो रोड केंद्र पर उपलब्ध" data-en="Available at Panna-Khajuraho Rd Centre">पन्ना-खजुराहो रोड केंद्र पर उपलब्ध</p>
     </div>
     <div class="h-card">
-      <h3 data-hi="📍 2 प्रमुख केंद्र" data-en="📍 2 Convenient Centres">📍 2 प्रमुख केंद्र</h3>
+      <h3 data-hi="📍 2 प्रमुख केंद्र" data-en="📍 2 Centres in Chhatarpur">📍 2 प्रमुख केंद्र</h3>
       <p data-hi="चंद्रपुरा एवं पन्ना-खजुराहो रोड, छतरपुर" data-en="Chandrapura & Panna-Khajuraho Road">चंद्रपुरा एवं पन्ना-खजुराहो रोड, छतरपुर</p>
     </div>
     <div class="h-card">
-      <h3 data-hi="♿ मरीज़ सुविधाएं" data-en="♿ Patient Comfort">♿ मरीज़ सुविधाएं</h3>
+      <h3 data-hi="♿ मरीज़ सुविधाएं" data-en="♿ Patient Amenities">♿ मरीज़ सुविधाएं</h3>
       <p data-hi="व्हीलचेयर एक्सेस, पार्किंग और रेस्टरूम" data-en="Wheelchair Access, Parking & Restroom">व्हीलचेयर एक्सेस, पार्किंग और रेस्टरूम</p>
     </div>
   </div>
@@ -306,11 +552,10 @@
   <!-- Services Section -->
   <section id="services">
     <div class="sec-title">
-      <span data-hi="हमारी विशेषज्ञता" data-en="Our Specialities">हमारी विशेषज्ञता</span>
-      <h2 data-hi="प्रमुख चिकित्सा सेवाएं (Departments)" data-en="Core Medical Services">प्रमुख चिकित्सा सेवाएं (Departments)</h2>
+      <span data-hi="हमारी चिकित्सा विशेषज्ञता" data-en="Our Medical Specialities">हमारी चिकित्सा विशेषज्ञता</span>
+      <h2 data-hi="प्रमुख विभाग एवं उपचार सेवाएं" data-en="Core Departments & Services">प्रमुख विभाग एवं उपचार सेवाएं</h2>
     </div>
 
-    <!-- Interactive Filter Buttons -->
     <div class="service-tabs">
       <button class="tab-btn active" onclick="filterServices('all', this)" data-hi="सभी सेवाएं" data-en="All Services">सभी सेवाएं</button>
       <button class="tab-btn" onclick="filterServices('ortho', this)" data-hi="हड्डी रोग एवं फ्रैक्चर" data-en="Orthopaedics & Fracture">हड्डी रोग एवं फ्रैक्चर</button>
@@ -320,42 +565,50 @@
 
     <div class="services-grid">
       <div class="srv-card" data-cat="ortho">
-        <div class="srv-icon">🦴</div>
-        <h3 data-hi="हड्डी रोग (Orthopaedics)" data-en="Orthopaedics">हड्डी रोग (Orthopaedics)</h3>
-        <p data-hi="घुटने, कमर, जोड़ों के दर्द, गठिया और रीढ़ की हड्डी से जुड़ी समस्याओं का आधुनिक निदान एवं उपचार।"
-           data-en="Comprehensive diagnosis and treatment for joint pain, arthritis, spine issues, and bone disorders.">
-          घुटने, कमर, जोड़ों के दर्द, गठिया और रीढ़ की हड्डी से जुड़ी समस्याओं का आधुनिक निदान एवं उपचार।
-        </p>
-        <a class="srv-link" onclick="selectDeptAndScroll('Orthopaedics (हड्डी रोग)')" data-hi="परामर्श बुक करें →" data-en="Book Consultation →">परामर्श बुक करें →</a>
+        <div>
+          <div class="srv-icon">🦴</div>
+          <h3 data-hi="हड्डी रोग (Orthopaedics)" data-en="Orthopaedics">हड्डी रोग (Orthopaedics)</h3>
+          <p data-hi="घुटने, कमर, जोड़ों के दर्द, गठिया और रीढ़ की हड्डी से जुड़ी समस्याओं का आधुनिक निदान एवं उपचार।"
+             data-en="Comprehensive diagnosis and treatment for joint pain, arthritis, spine issues, and bone disorders.">
+            घुटने, कमर, जोड़ों के दर्द, गठिया और रीढ़ की हड्डी से जुड़ी समस्याओं का आधुनिक निदान एवं उपचार।
+          </p>
+        </div>
+        <a class="srv-link" onclick="selectDeptAndScroll('Orthopaedics - Dr. Ravi Kumar Soni')" data-hi="परामर्श बुक करें →" data-en="Book Consultation →">परामर्श बुक करें →</a>
       </div>
 
       <div class="srv-card" data-cat="ortho">
-        <div class="srv-icon">🩹</div>
-        <h3 data-hi="फ्रैक्चर प्रबंधन (Fracture Management)" data-en="Fracture Management">फ्रैक्चर प्रबंधन (Fracture Management)</h3>
-        <p data-hi="दुर्घटना या चोट से हुए फ्रैक्चर का त्वरित उपचार, प्लास्टर, और आधुनिक सर्जिकल फिक्सेशन सुविधा।"
-           data-en="Rapid trauma care, plaster casting, and advanced surgical fixation for accidental bone fractures.">
-          दुर्घटना या चोट से हुए फ्रैक्चर का त्वरित उपचार, प्लास्टर, और आधुनिक सर्जिकल फिक्सेशन सुविधा।
-        </p>
+        <div>
+          <div class="srv-icon">🩹</div>
+          <h3 data-hi="फ्रैक्चर प्रबंधन (Fracture Management)" data-en="Fracture Management">फ्रैक्चर प्रबंधन (Fracture Management)</h3>
+          <p data-hi="दुर्घटना या चोट से हुए फ्रैक्चर का त्वरित उपचार, प्लास्टर, और आधुनिक सर्जिकल फिक्सेशन सुविधा।"
+             data-en="Rapid trauma care, plaster casting, and advanced surgical fixation for accidental bone fractures.">
+            दुर्घटना या चोट से हुए फ्रैक्चर का त्वरित उपचार, प्लास्टर, और आधुनिक सर्जिकल फिक्सेशन सुविधा।
+          </p>
+        </div>
         <a class="srv-link" onclick="selectDeptAndScroll('Fracture Management (फ्रैक्चर प्रबंधन)')" data-hi="परामर्श बुक करें →" data-en="Book Consultation →">परामर्श बुक करें →</a>
       </div>
 
       <div class="srv-card" data-cat="surgery">
-        <div class="srv-icon">🩺</div>
-        <h3 data-hi="सामान्य सर्जरी (General Surgery)" data-en="General Surgery">सामान्य सर्जरी (General Surgery)</h3>
-        <p data-hi="अनुभवी सर्जनों की देखरेख में सुरक्षित और आधुनिक सामान्य शल्य चिकित्सा (सर्जरी) एवं पोस्ट-ऑपरेटिव केयर।"
-           data-en="Safe, modern general surgical procedures and attentive post-operative recovery care.">
-          अनुभवी सर्जनों की देखरेख में सुरक्षित और आधुनिक सामान्य शल्य चिकित्सा (सर्जरी) एवं पोस्ट-ऑपरेटिव केयर।
-        </p>
+        <div>
+          <div class="srv-icon">🩺</div>
+          <h3 data-hi="सामान्य सर्जरी (General Surgery)" data-en="General Surgery">सामान्य सर्जरी (General Surgery)</h3>
+          <p data-hi="अनुभवी सर्जनों की देखरेख में सुरक्षित और आधुनिक सामान्य शल्य चिकित्सा (सर्जरी) एवं पोस्ट-ऑपरेटिव केयर।"
+             data-en="Safe, modern general surgical procedures and attentive post-operative recovery care.">
+            अनुभवी सर्जनों की देखरेख में सुरक्षित और आधुनिक सामान्य शल्य चिकित्सा (सर्जरी) एवं पोस्ट-ऑपरेटिव केयर।
+          </p>
+        </div>
         <a class="srv-link" onclick="selectDeptAndScroll('General Surgery (सामान्य सर्जरी)')" data-hi="परामर्श बुक करें →" data-en="Book Consultation →">परामर्श बुक करें →</a>
       </div>
 
       <div class="srv-card" data-cat="oncology">
-        <div class="srv-icon">🎗️</div>
-        <h3 data-hi="ऑन्कोलॉजी (कैंसर उपचार)" data-en="Oncology (Cancer Care)">ऑन्कोलॉजी (कैंसर उपचार)</h3>
-        <p data-hi="कैंसर की प्रारंभिक जांच, विशेषज्ञ परामर्श और उन्नत ऑन्कोलॉजी उपचार सेवाएं।"
-           data-en="Specialized cancer screening, expert oncology consultation, and structured treatment support.">
-          कैंसर की प्रारंभिक जांच, विशेषज्ञ परामर्श और उन्नत ऑन्कोलॉजी उपचार सेवाएं।
-        </p>
+        <div>
+          <div class="srv-icon">🎗️</div>
+          <h3 data-hi="ऑन्कोलॉजी (कैंसर उपचार)" data-en="Oncology (Cancer Care)">ऑन्कोलॉजी (कैंसर उपचार)</h3>
+          <p data-hi="कैंसर की प्रारंभिक जांच, विशेषज्ञ परामर्श और उन्नत ऑन्कोलॉजी उपचार सेवाएं।"
+             data-en="Specialized cancer screening, expert oncology consultation, and structured treatment support.">
+            कैंसर की प्रारंभिक जांच, विशेषज्ञ परामर्श और उन्नत ऑन्कोलॉजी उपचार सेवाएं।
+          </p>
+        </div>
         <a class="srv-link" onclick="selectDeptAndScroll('Oncology (कैंसर उपचार)')" data-hi="परामर्श बुक करें →" data-en="Book Consultation →">परामर्श बुक करें →</a>
       </div>
     </div>
@@ -365,10 +618,10 @@
   <section id="doctor">
     <div class="doctor-box">
       <div class="doc-img-wrap">
-        <img src="dr_soni.jpg" alt="Dr. Ravi Kumar Soni" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3774/3774299.png'">
+        <img src="./dr_metro.jpg" alt="Dr. Ravi Kumar Soni">
       </div>
       <div class="doc-info">
-        <span style="color: var(--secondary); font-weight: 700; font-size: 0.85rem;" data-hi="प्रमुख विशेषज्ञ चिकित्सक" data-en="Lead Medical Specialist">प्रमुख विशेषज्ञ चिकित्सक</span>
+        <span style="color: var(--secondary-dark); font-weight: 700; font-size: 0.88rem;" data-hi="प्रमुख विशेषज्ञ चिकित्सक" data-en="Lead Medical Specialist">प्रमुख विशेषज्ञ चिकित्सक</span>
         <h3>डॉ. रवि कुमार सोनी (Dr. Ravi Kumar Soni)</h3>
         <div class="doc-badge" data-hi="Orthopaedic Surgeon (हड्डी रोग एवं फ्रैक्चर विशेषज्ञ)" data-en="Orthopaedic Surgeon">
           Orthopaedic Surgeon (हड्डी रोग एवं फ्रैक्चर विशेषज्ञ)
@@ -386,20 +639,19 @@
   <!-- Appointment & Facilities Section -->
   <section id="appointment">
     <div class="sec-title">
-      <span data-hi="त्वरित बुकिंग" data-en="Quick Booking">त्वरित बुकिंग</span>
-      <h2 data-hi="ऑनलाइन अपॉइंटमेंट एवं अस्पताल सुविधाएं" data-en="Book Appointment & Hospital Facilities">ऑनलाइन अपॉइंटमेंट एवं अस्पताल सुविधाएं</h2>
+      <span data-hi="त्वरित ऑनलाइन बुकिंग" data-en="Quick Online Booking">त्वरित ऑनलाइन बुकिंग</span>
+      <h2 data-hi="अपॉइंटमेंट बुक करें एवं अस्पताल सुविधाएं" data-en="Book Appointment & Patient Facilities">अपॉइंटमेंट बुक करें एवं अस्पताल सुविधाएं</h2>
     </div>
 
     <div class="booking-wrapper">
-      <!-- Direct WhatsApp Appointment Form -->
       <div class="form-card">
-        <h3 style="color: var(--primary); margin-bottom: 6px;" data-hi="अपॉइंटमेंट फॉर्म (सीधा WhatsApp कन्फर्मेशन)" data-en="Appointment Form (Instant WhatsApp)">
-          अपॉइंटमेंट फॉर्म (सीधा WhatsApp कन्फर्मेशन)
+        <h3 style="color: var(--primary); margin-bottom: 6px; font-size: 1.3rem;" data-hi="ऑनलाइन अपॉइंटमेंट फॉर्म" data-en="Online Appointment Form">
+          ऑनलाइन अपॉइंटमेंट फॉर्म
         </h3>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px;"
-           data-hi="नीचे विवरण भरें, सबमिट करते ही अस्पताल के रिसेप्शन पर आपका अपॉइंटमेंट संदेश खुल जाएगा।"
-           data-en="Fill details below to send your appointment request directly to hospital reception on WhatsApp.">
-          नीचे विवरण भरें, सबमिट करते ही अस्पताल के रिसेप्शन पर आपका अपॉइंटमेंट संदेश खुल जाएगा।
+        <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 20px;"
+           data-hi="नीचे विवरण भरें, सबमिट करते ही अस्पताल के रिसेप्शन पर सीधे WhatsApp के माध्यम से आपका अनुरोध भेज दिया जाएगा।"
+           data-en="Fill details below to send your appointment request directly to hospital reception via WhatsApp.">
+          नीचे विवरण भरें, सबमिट करते ही अस्पताल के रिसेप्शन पर सीधे WhatsApp के माध्यम से आपका अनुरोध भेज दिया जाएगा।
         </p>
 
         <form id="aptForm" onsubmit="bookOnWhatsApp(event)">
@@ -443,14 +695,13 @@
             <textarea id="pNote" rows="2" placeholder="जैसे: घुटने में दर्द, फ्रैक्चर फॉलो-अप आदि"></textarea>
           </div>
 
-          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 13px; font-size: 1rem;"
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 14px; font-size: 1rem;"
                   data-hi="✅ WhatsApp पर अपॉइंटमेंट भेजें" data-en="✅ Send Appointment via WhatsApp">
             ✅ WhatsApp पर अपॉइंटमेंट भेजें
           </button>
         </form>
       </div>
 
-      <!-- Patient Facilities -->
       <div class="facility-list">
         <div class="fac-item">
           <span>♿</span>
@@ -536,7 +787,7 @@
   <!-- Footer -->
   <footer>
     <p><strong>Metro City Hospital, Chhatarpur (M.P.)</strong></p>
-    <p style="margin: 6px 0;">चंद्रपुरा (रघुवंश भवन रोड, 471001) • पन्ना-खजुराहो रोड (आज़ाद चौक के आगे)</p>
+    <p style="margin: 8px 0;">चंद्रपुरा (अंबेडकर नगर / रघुवंश भवन रोड, 471001) • पन्ना-खजुराहो रोड (आज़ाद चौक के आगे)</p>
     <p>Helpline & Appointments: <a href="tel:09770650080" style="color: #fde047; text-decoration: none; font-weight: 700;">097706 50080</a></p>
   </footer>
 
@@ -547,24 +798,21 @@
   </div>
 
   <script>
-    // Set minimum date to today for appointment
     document.getElementById('pDate').min = new Date().toISOString().split('T')[0];
 
-    // Interactive Service Filter
     function filterServices(category, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
       document.querySelectorAll('.srv-card').forEach(card => {
         if (category === 'all' || card.dataset.cat === category) {
-          card.style.display = 'block';
+          card.style.display = 'flex';
         } else {
           card.style.display = 'none';
         }
       });
     }
 
-    // Auto-select Department & Scroll to Form
     function selectDeptAndScroll(deptName) {
       const select = document.getElementById('pDept');
       for (let i = 0; i < select.options.length; i++) {
@@ -576,7 +824,6 @@
       document.getElementById('appointment').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Direct WhatsApp Appointment Booking
     function bookOnWhatsApp(e) {
       e.preventDefault();
       const name = document.getElementById('pName').value.trim();
@@ -598,7 +845,6 @@
       window.open(`https://wa.me/919770650080?text=${msg}`, '_blank');
     }
 
-    // Bilingual Language Switcher (Hindi <-> English)
     let currentLang = 'hi';
     function toggleLanguage() {
       currentLang = currentLang === 'hi' ? 'en' : 'hi';
