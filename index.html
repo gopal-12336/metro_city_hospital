@@ -244,7 +244,7 @@
     }
     .sec-title h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); color: var(--primary); font-weight: 800; }
 
-    /* Doctor Profile Box (Placed High Right After Highlights) */
+    /* Doctor Profile Box */
     .doctor-box {
       background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
       border-radius: 20px; padding: 32px;
@@ -710,7 +710,7 @@
     </div>
   </div>
 
-  <!-- Lead Doctor Section (Positioned High for Immediate Visibility on Light Scroll) -->
+  <!-- 1. Lead Doctor Section -->
   <section id="doctor">
     <div class="sec-title">
       <span data-en="Lead Medical Specialist" data-hi="प्रमुख विशेषज्ञ चिकित्सक">Lead Medical Specialist</span>
@@ -755,72 +755,7 @@
     </div>
   </section>
 
-  <!-- Dedicated Appointment Booking Section (Separated from FAQs) -->
-  <section id="appointment" style="background: #eef6fb; max-width: 100%; padding-left: 5%; padding-right: 5%;">
-    <div class="appointment-container">
-      <div class="sec-title">
-        <span data-en="Online Consultation" data-hi="ऑनलाइन परामर्श बुकिंग">Online Consultation</span>
-        <h2 data-en="Book Your Appointment" data-hi="अपना अपॉइंटमेंट बुक करें">Book Your Appointment</h2>
-      </div>
-
-      <div class="form-card">
-        <div class="fee-banner">
-          <span data-en="💳 Online OPD Registration & Consultation Fee" data-hi="💳 ऑनलाइन OPD रजिस्ट्रेशन एवं परामर्श शुल्क">💳 Online OPD Registration & Consultation Fee</span>
-          <span class="fee-badge">₹200 Only</span>
-        </div>
-
-        <form id="aptForm" onsubmit="openPaymentModal(event)">
-          <div class="form-group">
-            <label data-en="Patient Full Name *" data-hi="मरीज़ का पूरा नाम *">Patient Full Name *</label>
-            <input type="text" id="pName" required placeholder="e.g. Rajesh Sharma">
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label data-en="Mobile Number *" data-hi="मोबाइल नंबर *">Mobile Number *</label>
-              <input type="tel" id="pPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
-            </div>
-            <div class="form-group">
-              <label data-en="Preferred Date *" data-hi="तारीख चुनें *">Preferred Date *</label>
-              <input type="date" id="pDate" required>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label data-en="Department / Doctor *" data-hi="विभाग / डॉक्टर *">Department / Doctor *</label>
-              <select id="pDept" required>
-                <option value="Orthopaedics - Dr. Ravi Kumar Soni">Orthopaedics (Dr. Ravi Kumar Soni)</option>
-                <option value="Fracture Management">Fracture Management</option>
-                <option value="General Surgery">General Surgery</option>
-                <option value="Oncology (Cancer Care)">Oncology (Cancer Care)</option>
-                <option value="BP, Sugar, Thyroid & Asthma Care">BP, Sugar, Thyroid & Asthma Care</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label data-en="Select Hospital Branch *" data-hi="अस्पताल केंद्र चुनें *">Select Hospital Branch *</label>
-              <select id="pBranch" required>
-                <option value="Chandrapura (Raghuvansh Bhawan Road)">Chandrapura (Raghuvansh Bhawan Road)</option>
-                <option value="Panna-Khajuraho Road (Ahead of Azad Chowk)">Panna-Khajuraho Road (Ahead of Azad Chowk)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label data-en="Symptoms / Note (Optional)" data-hi="समस्या का विवरण (वैकल्पिक)">Symptoms / Note (Optional)</label>
-            <textarea id="pNote" rows="2" placeholder="e.g. Knee pain, fracture checkup, BP/Sugar consultation"></textarea>
-          </div>
-
-          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 15px; font-size: 1.04rem;"
-                  data-en="Book Appointment" data-hi="Book Appointment">
-            Book Appointment
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services Section -->
+  <!-- 2. Services Section -->
   <section id="services">
     <div class="sec-title">
       <span data-en="Our Medical Services" data-hi="हमारी चिकित्सा सेवाएं">Our Medical Services</span>
@@ -905,7 +840,7 @@
     </div>
   </section>
 
-  <!-- Facilities Section -->
+  <!-- 3. Affordable Care & Modern Hospital Facilities Section -->
   <section id="facilities" style="background: #eef6fb; max-width: 100%; padding-left: 5%; padding-right: 5%;">
     <div style="max-width: 1180px; margin: 0 auto;">
       <div class="sec-title">
@@ -957,8 +892,73 @@
     </div>
   </section>
 
-  <!-- Separate FAQ Section -->
-  <section id="faqs">
+  <!-- 4. Book Your Appointment Section (Placed Right Below Facilities and Above FAQs & Locations) -->
+  <section id="appointment">
+    <div class="appointment-container">
+      <div class="sec-title">
+        <span data-en="Online Consultation" data-hi="ऑनलाइन परामर्श बुकिंग">Online Consultation</span>
+        <h2 data-en="Book Your Appointment" data-hi="अपना अपॉइंटमेंट बुक करें">Book Your Appointment</h2>
+      </div>
+
+      <div class="form-card">
+        <div class="fee-banner">
+          <span data-en="💳 Online OPD Registration & Consultation Fee" data-hi="💳 ऑनलाइन OPD रजिस्ट्रेशन एवं परामर्श शुल्क">💳 Online OPD Registration & Consultation Fee</span>
+          <span class="fee-badge">₹200 Only</span>
+        </div>
+
+        <form id="aptForm" onsubmit="openPaymentModal(event)">
+          <div class="form-group">
+            <label data-en="Patient Full Name *" data-hi="मरीज़ का पूरा नाम *">Patient Full Name *</label>
+            <input type="text" id="pName" required placeholder="e.g. Rajesh Sharma">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label data-en="Mobile Number *" data-hi="मोबाइल नंबर *">Mobile Number *</label>
+              <input type="tel" id="pPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+            </div>
+            <div class="form-group">
+              <label data-en="Preferred Date *" data-hi="तारीख चुनें *">Preferred Date *</label>
+              <input type="date" id="pDate" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label data-en="Department / Doctor *" data-hi="विभाग / डॉक्टर *">Department / Doctor *</label>
+              <select id="pDept" required>
+                <option value="Orthopaedics - Dr. Ravi Kumar Soni">Orthopaedics (Dr. Ravi Kumar Soni)</option>
+                <option value="Fracture Management">Fracture Management</option>
+                <option value="General Surgery">General Surgery</option>
+                <option value="Oncology (Cancer Care)">Oncology (Cancer Care)</option>
+                <option value="BP, Sugar, Thyroid & Asthma Care">BP, Sugar, Thyroid & Asthma Care</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-en="Select Hospital Branch *" data-hi="अस्पताल केंद्र चुनें *">Select Hospital Branch *</label>
+              <select id="pBranch" required>
+                <option value="Chandrapura (Raghuvansh Bhawan Road)">Chandrapura (Raghuvansh Bhawan Road)</option>
+                <option value="Panna-Khajuraho Road (Ahead of Azad Chowk)">Panna-Khajuraho Road (Ahead of Azad Chowk)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-en="Symptoms / Note (Optional)" data-hi="समस्या का विवरण (वैकल्पिक)">Symptoms / Note (Optional)</label>
+            <textarea id="pNote" rows="2" placeholder="e.g. Knee pain, fracture checkup, BP/Sugar consultation"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 15px; font-size: 1.04rem;"
+                  data-en="Book Appointment" data-hi="Book Appointment">
+            Book Appointment
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Frequently Asked Questions (FAQs) Section -->
+  <section id="faqs" style="background: #eef6fb; max-width: 100%; padding-left: 5%; padding-right: 5%;">
     <div class="faq-container">
       <div class="sec-title">
         <span data-en="Help & Information" data-hi="सहायता एवं जानकारी">Help & Information</span>
@@ -1013,7 +1013,7 @@
     </div>
   </section>
 
-  <!-- Dual Locations with Embedded Google Maps -->
+  <!-- 6. Dual Locations with Embedded Google Maps -->
   <section id="locations">
     <div class="sec-title">
       <span data-en="Our Locations" data-hi="हमारी लोकेशन">Our Locations</span>
@@ -1122,7 +1122,6 @@
   </div>
 
   <script>
-    // Set Hospital UPI ID here (Update if hospital uses a different UPI ID)
     const HOSPITAL_UPI_ID = "9770650080@ybl";
 
     document.getElementById('pDate').min = new Date().toISOString().split('T')[0];
@@ -1255,7 +1254,6 @@
       }
     };
 
-    // Default Language is English ('en')
     let currentLang = 'en';
     let bookingDraft = {};
 
@@ -1318,7 +1316,6 @@
       document.getElementById('appointment').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Step 1: Open ₹200 Payment Modal when "Book Appointment" is clicked
     function openPaymentModal(e) {
       e.preventDefault();
       bookingDraft = {
@@ -1355,7 +1352,6 @@
       }, 2000);
     }
 
-    // Step 2: Confirm Booking with ₹200 Payment UTR
     function confirmBookingWithPayment() {
       const utr = document.getElementById('utrInput').value.trim();
       if (!utr || utr.length < 6) {
